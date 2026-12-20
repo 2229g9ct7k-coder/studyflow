@@ -49,7 +49,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       transition: background 0.2s ease, color 0.2s ease;
     }
     .topbar {
@@ -122,6 +122,7 @@
       border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
     .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
     .btn-ghost:hover { background: var(--surface-alt); }
     .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid transparent; }
@@ -151,7 +152,7 @@
     .badge-warn { background: var(--warn-soft); color: var(--warn); }
     .badge-danger { background: var(--danger-soft); color: var(--danger); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
     th { background: var(--surface-alt); color: var(--muted); }
     .dropzone {
       border: 2px dashed var(--border); background: var(--surface-alt);
@@ -169,7 +170,7 @@
     /* RECTANGLES DE FICHES PAR MATIÈRE */
     .subject-rect-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
       gap: 16px;
     }
     .subject-rect {
@@ -207,7 +208,7 @@
       margin-bottom: 10px;
     }
     .sheet-doc h3 { margin: 0; font-size: 16px; }
-    .sheet-doc h4 { margin: 12px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+    .sheet-doc h4 { margin: 14px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
     .sheet-summary {
       background: var(--surface);
       border-left: 4px solid var(--accent);
@@ -216,8 +217,16 @@
       font-size: 13px;
       margin: 0;
     }
-    .sheet-doc ul { margin: 0; padding-left: 18px; font-size: 13px; }
-    .sheet-doc li { margin-bottom: 5px; }
+    .sheet-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .sheet-section strong { display: block; font-size: 13px; margin-bottom: 4px; }
+    .sheet-section ul { margin: 0; padding-left: 18px; font-size: 13px; }
+    .sheet-section li { margin-bottom: 4px; }
     .sheet-warn {
       background: var(--warn-soft);
       color: var(--warn);
@@ -225,6 +234,23 @@
       padding: 10px 12px;
       font-size: 13px;
       font-weight: 600;
+    }
+    .sheet-raw {
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      max-height: 360px;
+      overflow: auto;
+      margin-top: 8px;
+    }
+    .kw-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .kw-chip {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
     }
 
     .timer-display { font-size: 52px; font-weight: 800; text-align: center; margin: 14px 0; color: var(--accent); }
@@ -296,7 +322,7 @@
       <div class="welcome">
         <div>
           <h1>Bienvenue sur StudyFlow</h1>
-          <p>Dépose un ou plusieurs fichiers, clique sur « Création de la fiche » et exporte tes fiches structurées en PDF.</p>
+          <p>Lecture intégrale de tes fichiers, fiches structurées par chapitre et export PDF propre.</p>
         </div>
         <div class="mode-switch">
           <button class="mode-btn active" id="btnSup" type="button" onclick="setLevel('sup')">Étudiant (Sup)</button>
@@ -351,7 +377,7 @@
       </div>
 
       <div class="card" style="margin-bottom:16px;">
-        <h2>Créer une fiche de révision (1 ou plusieurs fichiers)</h2>
+        <h2>Créer une fiche de révision complète (1 ou plusieurs fichiers)</h2>
         <div class="form-inline" style="margin-top:0; margin-bottom:12px;">
           <div><label for="sheetSubjectSelect">Matière</label><select id="sheetSubjectSelect"></select></div>
           <div><label for="sheetTitleInput">Titre de la fiche (optionnel)</label><input id="sheetTitleInput" placeholder="Ex. Chapitre 2 — Bilan" /></div>
@@ -360,7 +386,7 @@
 
         <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
           <strong>Clique ici ou glisse 1 ou plusieurs fichiers</strong>
-          <div class="muted" id="importStatus" style="margin-top:4px;">PDF, Word (.docx), ZIP/ODT/PPTX, photos OCR, TXT, MD, CSV, JSON…</div>
+          <div class="muted" id="importStatus" style="margin-top:4px;">PDF (toutes pages), Word (.docx), ZIP/ODT/PPTX, photos OCR, TXT, MD, CSV, JSON…</div>
           <input id="fileInput" type="file" multiple style="display:none;" onchange="handleFileSelection(event)" />
         </div>
 
@@ -464,35 +490,16 @@
   </main>
 
   <script>
-    const STORAGE_KEY = 'studyflow_sheets_v2';
+    const STORAGE_KEY = 'studyflow_sheets_v3';
     const SUBJECT_COLORS = ['#5b46f6', '#0ea5e9', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6'];
+    const STOPWORDS = new Set(['les','des','une','dans','pour','avec','sur','par','est','sont','qui','que','quoi','dont','plus','moins','mais','donc','car','ou','et','aux','au','du','de','la','le','un','ce','ces','cette','son','sa','ses','leur','leurs','nous','vous','ils','elles','être','avoir','faire','peut','doit','aussi','comme','entre','après','avant','sans','sous','tout','tous','toute','toutes','quel','quelle','quels','quelles','même','très','bien','cas','type','note','cours']);
+
     const DEFAULT_STATE = {
       theme: 'light',
       level: 'sup',
       semester: 'S1',
       subjects: ['Comptabilité', 'Droit', 'Gestion de projet'],
-      sheets: [
-        {
-          id: 's1',
-          subject: 'Comptabilité',
-          title: 'Bilan comptable & Amortissements',
-          files: ['cours-compta.pdf'],
-          summary: 'Le bilan photographie le patrimoine à une date donnée ; l’amortissement constate la perte de valeur progressive.',
-          keyPoints: [
-            'Actif = emplois (immobilisations, stocks, créances, trésorerie).',
-            'Passif = ressources (capitaux propres, dettes financières et fournisseurs).',
-            'Amortissement linéaire = Valeur d’origine / Durée d’utilisation.'
-          ],
-          pitfalls: [
-            'Ne pas confondre charge décaissable et dotation aux amortissements.',
-            'Vérifier la date de mise en service pour le prorata temporis.'
-          ],
-          tableRows: [
-            { notion: 'Bilan', role: 'Situation patrimoniale (stock)' },
-            { notion: 'Compte de résultat', role: 'Activité sur l’exercice (flux)' }
-          ]
-        }
-      ],
+      sheets: [],
       supModules: [
         { id: 'm1', sem: 'S1', name: 'Module 1 — Comptabilité & Finance', coef: 3, courses: [{ name: 'Comptabilité générale', coef: 3, note: 14 }, { name: 'Analyse financière', coef: 2, note: 13 }] },
         { id: 'm2', sem: 'S1', name: 'Module 2 — Droit & Économie', coef: 2, courses: [{ name: 'Droit des obligations', coef: 2, note: 15 }, { name: 'Économie générale', coef: 2, note: 9.5 }] },
@@ -515,6 +522,7 @@
 
     let state = loadState();
     let stagedFiles = [];
+    let expandedRaw = {};
     let timerInterval = null;
     let timeLeft = 25 * 60;
 
@@ -568,7 +576,7 @@
       saveState(); renderSheetsTab(); renderDashboard();
     }
 
-    /* LECTURE FICHIERS */
+    /* EXTRACTION INTÉGRALE DE FICHIERS */
     function isMostlyGibberish(str) {
       if (!str) return true;
       const bad = (str.match(/[\uFFFD\u0000-\u0008\u000E-\u001F]/g) || []).length;
@@ -578,39 +586,85 @@
     async function extractZipText(buffer, ext) {
       if (!window.JSZip) return '';
       const zip = await JSZip.loadAsync(buffer);
-      const targets = Object.keys(zip.files).filter(n =>
-        ext === 'odt' ? n === 'content.xml' :
-        ext === 'pptx' ? /^ppt\/slides\/slide\d+\.xml$/i.test(n) :
-        /^word\/document\.xml$/i.test(n)
-      );
       let out = '';
-      for (const n of targets.sort()) {
-        out += (await zip.files[n].async('string')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() + '\n';
+      if (ext === 'odt' && zip.files['content.xml']) {
+        const xml = await zip.files['content.xml'].async('string');
+        out = xml.replace(/<\/text:(p|h|list-item)>/g, '\n').replace(/<[^>]+>/g, ' ');
+      } else if (ext === 'pptx') {
+        const slides = Object.keys(zip.files).filter(n => /^ppt\/slides\/slide\d+\.xml$/i.test(n)).sort((a, b) => {
+          const na = parseInt(a.match(/\d+/)?.[0] || '0', 10);
+          const nb = parseInt(b.match(/\d+/)?.[0] || '0', 10);
+          return na - nb;
+        });
+        for (let i = 0; i < slides.length; i++) {
+          const xml = await zip.files[slides[i]].async('string');
+          out += `\n--- Diapositive ${i + 1} ---\n` + xml.replace(/<\/a:p>/g, '\n').replace(/<[^>]+>/g, ' ');
+        }
+      } else if (zip.files['word/document.xml']) {
+        const xml = await zip.files['word/document.xml'].async('string');
+        out = xml.replace(/<\/w:(p|tr)>/g, '\n').replace(/<[^>]+>/g, ' ');
       }
-      return out;
+      return out.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
     }
 
-    async function extractFileText(f) {
-      const ext = (f.name.split('.').pop() || '').toLowerCase();
-      const buf = await f.arrayBuffer(), bytes = new Uint8Array(buf), isZip = bytes[0] === 0x50 && bytes[1] === 0x4B;
-      let text = '';
-      if (ext === 'pdf' && window.pdfjsLib) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-        for (let i = 1; i <= pdf.numPages; i++) {
-          const page = await pdf.getPage(i);
-          const content = await page.getTextContent();
-          text += content.items.map(it => it.str).join(' ') + '\n';
+    async function extractPdfFullText(buf, onPage) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      const chunks = [];
+      for (let p = 1; p <= pdf.numPages; p++) {
+        if (onPage) onPage(p, pdf.numPages);
+        const page = await pdf.getPage(p);
+        const content = await page.getTextContent();
+        let line = '';
+        let lastY = null;
+        const lines = [];
+        for (const it of content.items) {
+          const y = Math.round(it.transform?.[5] ?? 0);
+          if (lastY !== null && Math.abs(y - lastY) > 6) {
+            if (line.trim()) lines.push(line.trim());
+            line = '';
+          }
+          line += (line && !line.endsWith(' ') ? ' ' : '') + it.str;
+          lastY = y;
         }
+        if (line.trim()) lines.push(line.trim());
+        chunks.push(`--- Page ${p}/${pdf.numPages} ---\n` + lines.join('\n'));
+      }
+      return chunks.join('\n\n');
+    }
+
+    async function extractFileText(f, onProgress) {
+      const ext = (f.name.split('.').pop() || '').toLowerCase();
+      const buf = await f.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      const isZip = bytes[0] === 0x50 && bytes[1] === 0x4B;
+      let text = '';
+
+      if (ext === 'pdf' && window.pdfjsLib) {
+        text = await extractPdfFullText(buf, (p, total) => onProgress && onProgress(`PDF ${f.name} : page ${p}/${total}`));
       } else if (ext === 'docx' && window.mammoth) {
-        text = (await mammoth.extractRawText({ arrayBuffer: buf })).value;
+        const html = (await mammoth.convertToHtml({ arrayBuffer: buf })).value;
+        text = html
+          .replace(/<\/(h1|h2|h3|p|li|tr)>/gi, '\n')
+          .replace(/<li[^>]*>/gi, '• ')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/[ \t]+/g, ' ')
+          .replace(/\n{3,}/g, '\n\n');
       } else if (isZip || ['pptx', 'odt'].includes(ext)) {
         text = await extractZipText(buf, ext);
       } else if (f.type.startsWith('image/') || ['png', 'jpg', 'jpeg', 'webp'].includes(ext)) {
-        text = (await Tesseract.recognize(f, 'fra')).data.text;
+        const res = await Tesseract.recognize(f, 'fra', {
+          logger: m => {
+            if (m.status === 'recognizing text' && onProgress) {
+              onProgress(`OCR ${f.name} : ${Math.round((m.progress || 0) * 100)}%`);
+            }
+          }
+        });
+        text = res.data.text;
       } else {
         text = new TextDecoder('utf-8', { fatal: false }).decode(buf);
       }
+
       text = text.replace(/\r\n/g, '\n').trim();
       if (!text || isMostlyGibberish(text)) throw new Error('Illisible');
       return text;
@@ -631,37 +685,74 @@
       ).join('');
     }
 
-    function buildStructuredSheet(subject, customTitle, usedNames, allLines) {
-      const cleaned = allLines
-        .map(l => l.replace(/^#+\s*|^[-*•]\s*/, '').replace(/\s+/g, ' ').trim())
-        .filter(l => l.length > 4);
-
-      const summary = cleaned.slice(0, 2).join(' ') || 'Synthèse générée à partir des documents importés.';
-      const keyPoints = cleaned.slice(2, 10).map(l => l.slice(0, 190));
-      const pitfalls = cleaned.filter(l => /attention|piège|exception|sauf|limite|erreur|attention/i.test(l)).slice(0, 4);
-      if (!pitfalls.length && cleaned.length > 4) {
-        pitfalls.push('Relire les définitions exactes et vérifier les unités/coefficients avant l’épreuve.');
+    function extractKeywords(text) {
+      const freq = new Map();
+      const words = text.toLowerCase().match(/[a-zàâäéèêëïîôùûüç]{4,}/g) || [];
+      for (const w of words) {
+        if (STOPWORDS.has(w)) continue;
+        freq.set(w, (freq.get(w) || 0) + 1);
       }
+      return [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([w]) => w);
+    }
 
-      const tableRows = [];
-      for (const l of cleaned.slice(0, 12)) {
-        const parts = l.split(/\s*[:—-]\s*/);
-        if (parts.length >= 2 && parts[0].length <= 45) {
-          tableRows.push({ notion: parts[0].slice(0, 45), role: parts.slice(1).join(' - ').slice(0, 120) });
+    function buildFullRevisionSheet(subject, customTitle, fileEntries) {
+      const sections = [];
+      const allDefinitions = [];
+      const allWarnings = [];
+      const fullCorpusParts = [];
+
+      for (const entry of fileEntries) {
+        fullCorpusParts.push(`=== FICHIER : ${entry.name} ===\n${entry.text}`);
+        const rawLines = entry.text.split(/\n+/).map(l => l.trim()).filter(Boolean);
+        let currentSec = { heading: entry.name.replace(/\.[^.]+$/, ''), items: [] };
+
+        for (const line of rawLines) {
+          if (/^---\s*(Page|Diapositive)/i.test(line)) {
+            if (currentSec.items.length) sections.push(currentSec);
+            currentSec = { heading: `${entry.name.replace(/\.[^.]+$/, '')} — ${line.replace(/^---+\s*|\s*---+$/g, '')}`, items: [] };
+            continue;
+          }
+          const isHeading =
+            line.length < 90 &&
+            (/^(chapitre|partie|section|titre|i+|v|x|\d+)[\s.:)-]/i.test(line) ||
+             (line === line.toUpperCase() && /[A-ZÀ-Ÿ]{3}/.test(line)));
+
+          if (isHeading && currentSec.items.length > 0) {
+            sections.push(currentSec);
+            currentSec = { heading: line, items: [] };
+          } else {
+            currentSec.items.push(line);
+          }
+
+          if (/attention|piège|exception|sauf|limite|erreur|vigilance|interdit|obligatoire/i.test(line) && allWarnings.length < 12) {
+            allWarnings.push(line);
+          }
+          const defMatch = line.match(/^([^:–—-]{3,50})\s*[:–—-]\s*(.{10,200})$/);
+          if (defMatch && allDefinitions.length < 18) {
+            allDefinitions.push({ term: defMatch[1].trim(), desc: defMatch[2].trim() });
+          }
         }
-        if (tableRows.length >= 5) break;
+        if (currentSec.items.length) sections.push(currentSec);
       }
 
-      const title = customTitle || usedNames.map(n => n.replace(/\.[^.]+$/, '')).join(' + ') || `Fiche ${subject}`;
+      const fullText = fullCorpusParts.join('\n\n');
+      const wordCount = (fullText.match(/\S+/g) || []).length;
+      const keywords = extractKeywords(fullText);
+      const summary = sections.flatMap(s => s.items).slice(0, 3).join(' ').slice(0, 420) || 'Synthèse complète du document.';
+      const title = customTitle || fileEntries.map(e => e.name.replace(/\.[^.]+$/, '')).join(' + ') || `Fiche ${subject}`;
+
       return {
         id: 'sh_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         subject,
         title,
-        files: usedNames,
+        files: fileEntries.map(e => e.name),
+        wordCount,
+        keywords,
         summary,
-        keyPoints: keyPoints.length ? keyPoints : [summary],
-        pitfalls,
-        tableRows
+        sections,
+        definitions: allDefinitions,
+        warnings: allWarnings.length ? allWarnings : ['Vérifier les cas particuliers, formules et dates clés du polycopié.'],
+        fullText
       };
     }
 
@@ -673,23 +764,27 @@
       if (!stagedFiles.length) { status.textContent = 'Dépose au moins un fichier avant de créer la fiche.'; return; }
 
       btn.disabled = true;
-      const usedNames = [];
-      const allLines = [];
+      const entries = [];
 
       for (let i = 0; i < stagedFiles.length; i++) {
         const f = stagedFiles[i];
-        status.textContent = `Création de la fiche : lecture de ${f.name} (${i + 1}/${stagedFiles.length})…`;
+        status.textContent = `Lecture complète ${i + 1}/${stagedFiles.length} : ${f.name}…`;
         try {
-          const text = await extractFileText(f);
-          usedNames.push(f.name);
-          allLines.push(...text.split(/\r?\n/));
+          const text = await extractFileText(f, msg => { status.textContent = msg; });
+          entries.push({ name: f.name, text });
         } catch {
           status.textContent = `Fichier ignoré (illisible) : ${f.name}`;
         }
       }
 
+      if (!entries.length) {
+        btn.disabled = false;
+        status.textContent = 'Aucun fichier lisible n’a pu être extrait.';
+        return;
+      }
+
       const customTitle = document.getElementById('sheetTitleInput').value.trim();
-      const sheet = buildStructuredSheet(subject, customTitle, usedNames, allLines);
+      const sheet = buildFullRevisionSheet(subject, customTitle, entries);
       state.sheets.unshift(sheet);
 
       stagedFiles = [];
@@ -697,13 +792,11 @@
       renderStagedFiles();
       saveState(); renderSheetsTab(); renderDashboard();
       btn.disabled = false;
-      status.textContent = `Fiche « ${sheet.title} » créée dans ${subject}.`;
+      status.textContent = `Fiche « ${sheet.title} » créée (${sheet.wordCount} mots lus, ${sheet.sections.length} parties).`;
     }
 
-    function deleteSheet(id) {
-      state.sheets = state.sheets.filter(sh => sh.id !== id);
-      saveState(); renderSheetsTab(); renderDashboard();
-    }
+    function toggleRaw(id) { expandedRaw[id] = !expandedRaw[id]; renderSheetsTab(); }
+    function deleteSheet(id) { state.sheets = state.sheets.filter(sh => sh.id !== id); saveState(); renderSheetsTab(); renderDashboard(); }
 
     function downloadSheetPdf(id) {
       const sh = state.sheets.find(x => x.id === id);
@@ -713,41 +806,47 @@
         alert('Autorise les fenêtres pop-up dans Safari/ton navigateur pour ouvrir la fiche PDF.');
         return;
       }
-      const rowsHtml = (sh.tableRows || []).map(r =>
-        `<tr><td><strong>${escapeHtml(r.notion)}</strong></td><td>${escapeHtml(r.role)}</td></tr>`
+      const secHtml = (sh.sections || []).map(sec =>
+        `<h3>${escapeHtml(sec.heading)}</h3><ul>${(sec.items || []).map(it => `<li>${escapeHtml(it)}</li>`).join('')}</ul>`
       ).join('');
+      const defsHtml = (sh.definitions || []).length
+        ? `<h2>Définitions &amp; notions repérées</h2><table><thead><tr><th>Terme</th><th>Explication</th></tr></thead><tbody>${sh.definitions.map(d => `<tr><td><strong>${escapeHtml(d.term)}</strong></td><td>${escapeHtml(d.desc)}</td></tr>`).join('')}</tbody></table>`
+        : '';
 
       win.document.write(`<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <title>${escapeHtml(sh.title)} — Fiche StudyFlow</title>
+  <title>${escapeHtml(sh.title)} — Fiche complète</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 820px; margin: 36px auto; padding: 0 24px; color: #151821; line-height: 1.55; }
-    .meta { color: #5c6274; font-size: 13px; margin-bottom: 16px; }
-    h1 { margin: 0 0 6px; font-size: 26px; }
-    h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.05em; color: #5b46f6; margin: 22px 0 8px; border-bottom: 1px solid #dfe3ee; padding-bottom: 4px; }
-    .summary { background: #f4f5fb; border-left: 4px solid #5b46f6; padding: 12px 16px; border-radius: 6px; }
-    .warn { background: #fff4e0; color: #8a5200; padding: 12px 16px; border-radius: 8px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
-    th, td { border: 1px solid #dfe3ee; padding: 8px 10px; text-align: left; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 24px; color: #151821; line-height: 1.55; }
+    .meta { color: #5c6274; font-size: 13px; margin-bottom: 14px; }
+    h1 { margin: 0 0 8px; font-size: 25px; }
+    h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; color: #5b46f6; margin: 22px 0 8px; border-bottom: 1px solid #dfe3ee; padding-bottom: 4px; }
+    h3 { font-size: 14px; margin: 14px 0 4px; color: #1f2430; }
+    ul { margin: 0 0 8px; padding-left: 20px; font-size: 13.5px; }
+    li { margin-bottom: 3px; }
+    .summary { background: #f4f5fb; border-left: 4px solid #5b46f6; padding: 12px 14px; border-radius: 6px; font-size: 14px; }
+    .warn { background: #fff4e0; color: #8a5200; padding: 12px 14px; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+    th, td { border: 1px solid #dfe3ee; padding: 7px 9px; text-align: left; }
     th { background: #f8f9fe; }
     @media print { .no-print { display: none; } }
   </style>
 </head>
 <body>
-  <div class="no-print" style="margin-bottom:18px;">
+  <div class="no-print" style="margin-bottom:16px;">
     <button onclick="window.print()" style="padding:10px 16px; font-weight:700; cursor:pointer;">Enregistrer / Imprimer en PDF</button>
   </div>
-  <div class="meta">Matière : <strong>${escapeHtml(sh.subject)}</strong> • Sources : ${escapeHtml((sh.files || []).join(', '))}</div>
+  <div class="meta">Matière : <strong>${escapeHtml(sh.subject)}</strong> • Sources : ${escapeHtml((sh.files || []).join(', '))} • ${sh.wordCount || 0} mots extraits</div>
   <h1>${escapeHtml(sh.title)}</h1>
-  <h2>1. Résumé express</h2>
+  <h2>1. Aperçu</h2>
   <div class="summary">${escapeHtml(sh.summary || '')}</div>
-  <h2>2. Notions clés à retenir</h2>
-  <ul>${(sh.keyPoints || []).map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
-  <h2>3. Pièges &amp; points de vigilance</h2>
-  <div class="warn"><ul>${(sh.pitfalls || []).map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul></div>
-  ${rowsHtml ? `<h2>4. Tableau récapitulatif</h2><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody>${rowsHtml}</tbody></table>` : ''}
+  <h2>2. Points de vigilance</h2>
+  <div class="warn"><ul>${(sh.warnings || []).map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul></div>
+  ${defsHtml}
+  <h2>3. Contenu structuré intégral</h2>
+  ${secHtml}
   <script>window.onload = () => setTimeout(() => window.print(), 250);<\/script>
 </body>
 </html>`);
@@ -774,35 +873,41 @@
               </div>
               <span class="badge badge-ok">${escapeHtml(sub)}</span>
             </div>
-            ${subSheets.length ? subSheets.map(sh => `
-              <div class="sheet-doc">
-                <div class="sheet-doc-top">
-                  <div>
-                    <h3>${escapeHtml(sh.title)}</h3>
-                    <div class="muted">Sources : ${escapeHtml((sh.files || []).join(', '))}</div>
+            ${subSheets.length ? subSheets.map(sh => {
+              const showRaw = !!expandedRaw[sh.id];
+              return `
+                <div class="sheet-doc">
+                  <div class="sheet-doc-top">
+                    <div>
+                      <h3>${escapeHtml(sh.title)}</h3>
+                      <div class="muted">Sources : ${escapeHtml((sh.files || []).join(', '))} • ${sh.wordCount || 0} mots</div>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                      <button class="btn btn-sm" type="button" onclick="downloadSheetPdf('${sh.id}')">PDF</button>
+                      <button class="btn btn-ghost btn-sm" type="button" onclick="toggleRaw('${sh.id}')">${showRaw ? 'Masquer brut' : 'Texte brut'}</button>
+                      <button class="btn btn-ghost btn-sm" type="button" onclick="deleteSheet('${sh.id}')">×</button>
+                    </div>
                   </div>
-                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <button class="btn btn-sm" type="button" onclick="downloadSheetPdf('${sh.id}')">PDF</button>
-                    <button class="btn btn-ghost btn-sm" type="button" onclick="deleteSheet('${sh.id}')">×</button>
-                  </div>
+                  <div class="kw-list">${(sh.keywords || []).map(k => `<span class="kw-chip">${escapeHtml(k)}</span>`).join('')}</div>
+                  <h4>Résumé</h4>
+                  <p class="sheet-summary">${escapeHtml(sh.summary || '')}</p>
+                  <h4>Points de vigilance</h4>
+                  <div class="sheet-warn"><ul style="margin:0;">${(sh.warnings || []).map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul></div>
+                  ${(sh.definitions || []).length ? `
+                    <h4>Définitions repérées (${sh.definitions.length})</h4>
+                    <table><thead><tr><th>Notion</th><th>Définition</th></tr></thead><tbody>${sh.definitions.map(d => `<tr><td><strong>${escapeHtml(d.term)}</strong></td><td>${escapeHtml(d.desc)}</td></tr>`).join('')}</tbody></table>
+                  ` : ''}
+                  <h4>Plan &amp; contenu intégral (${(sh.sections || []).length} sections)</h4>
+                  ${(sh.sections || []).map(sec => `
+                    <div class="sheet-section">
+                      <strong>${escapeHtml(sec.heading)}</strong>
+                      <ul>${(sec.items || []).map(it => `<li>${escapeHtml(it)}</li>`).join('')}</ul>
+                    </div>
+                  `).join('')}
+                  ${showRaw ? `<div class="sheet-raw">${escapeHtml(sh.fullText || '')}</div>` : ''}
                 </div>
-                <h4>Résumé express</h4>
-                <p class="sheet-summary">${escapeHtml(sh.summary || '')}</p>
-                <h4>Notions clés</h4>
-                <ul>${(sh.keyPoints || []).map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
-                <h4>Points de vigilance</h4>
-                <div class="sheet-warn">
-                  <ul style="margin:0;">${(sh.pitfalls || []).map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
-                </div>
-                ${(sh.tableRows || []).length ? `
-                  <h4>Récapitulatif</h4>
-                  <table>
-                    <thead><tr><th>Notion</th><th>Essentiel</th></tr></thead>
-                    <tbody>${sh.tableRows.map(r => `<tr><td><strong>${escapeHtml(r.notion)}</strong></td><td>${escapeHtml(r.role)}</td></tr>`).join('')}</tbody>
-                  </table>
-                ` : ''}
-              </div>
-            `).join('') : '<p class="muted" style="margin:0;">Aucune fiche pour cette matière pour l’instant.</p>'}
+              `;
+            }).join('') : '<p class="muted" style="margin:0;">Aucune fiche pour cette matière pour l’instant.</p>'}
           </div>
         `;
       }).join('');
@@ -887,7 +992,7 @@
     function exportBackup() { const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'studyflow-sauvegarde.json'; a.click(); }
     function importBackup(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { state = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(String(r.result || '{}')) }; saveState(); applyTheme(); renderAll(); toggleMenu(false); } catch {} }; r.readAsText(f); }
     function renderAll() { applyTheme(); renderSheetsTab(); renderCursus(); renderDeadlines(); renderBudget(); renderDashboard(); }
-    function resetDemo() { localStorage.removeItem(STORAGE_KEY); state = structuredClone(DEFAULT_STATE); stagedFiles = []; renderAll(); toggleMenu(false); }
+    function resetDemo() { localStorage.removeItem(STORAGE_KEY); state = structuredClone(DEFAULT_STATE); stagedFiles = []; expandedRaw = {}; renderAll(); toggleMenu(false); }
 
     const dz = document.getElementById('dropzone');
     dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
