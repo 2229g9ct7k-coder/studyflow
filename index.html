@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -90,6 +89,19 @@
     section { padding: 26px 0; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .showcase-img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+      margin-bottom: 14px;
+    }
+    .caption {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
     .tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab {
       padding: 9px 14px;
@@ -184,9 +196,9 @@
         <span>StudyFlow</span>
       </a>
       <nav class="nav-links">
+        <a href="#visuel">Aperçu membre</a>
         <a href="#apercu">Exemples réels</a>
         <a href="#contenu">Inventaire</a>
-        <a href="#etapes">Après paiement</a>
         <a href="#faq">FAQ</a>
       </nav>
       <button class="btn" type="button" onclick="openTrial()">Essai gratuit 7 jours</button>
@@ -199,12 +211,12 @@
         <div class="badge">7 jours d’essai gratuit • Puis 7 €</div>
         <h1>QG Notion « Vie d’étudiant » + Kit de fiches visuelles</h1>
         <p class="lead">
-          Avant même de t’inscrire, explore ci-dessous de vrais exemples de suivi de semestre, fiches Cornell
-          et budget étudiant. 1 seul essai gratuit par personne (anti-abus).
+          Avant même de t’inscrire, découvre en images ce que tu débloques immédiatement :
+          ton tableau de bord complet, tes fiches Cornell et ton suivi budget. 1 seul essai gratuit par personne (anti-abus).
         </p>
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
           <button class="btn" type="button" onclick="openTrial()">Démarrer l’essai gratuit</button>
-          <a class="btn btn-secondary" href="#apercu">Inspecter les exemples</a>
+          <a class="btn btn-secondary" href="#visuel">Voir l’espace membre</a>
         </div>
       </div>
       <div class="card">
@@ -219,10 +231,40 @@
       </div>
     </section>
 
+    <section id="visuel">
+      <div class="card">
+        <h2>Aperçu de ton espace membre après paiement</h2>
+        <p class="sub">Voici exactement à quoi ressemble ton tableau de bord une fois le pack débloqué.</p>
+        <img
+          src="./dashboard-preview.jpg"
+          alt="Aperçu de l'espace membre StudyFlow sur MacBook"
+          class="showcase-img"
+          onerror="this.style.display='none'; document.getElementById('imgFallback').style.display='block';"
+        />
+        <div id="imgFallback" class="preview-box" style="display:none; margin-bottom:14px;">
+          <strong>Aperçu visuel prêt à charger :</strong> importe le fichier <code>dashboard-preview.jpg</code> à la racine de ton dépôt GitHub (au même endroit que <code>index.html</code>) pour afficher la capture d’écran ici.
+        </div>
+        <div class="grid-3">
+          <div class="cornell-box">
+            <strong>1. Accès rapide</strong><br />
+            Liens en 1 clic pour dupliquer le QG Notion, télécharger les PDF et ouvrir Canva.
+          </div>
+          <div class="cornell-box">
+            <strong>2. Planning &amp; progression</strong><br />
+            Suivi clair de tes révisions de la semaine et de ton pourcentage de fiches maîtrisées.
+          </div>
+          <div class="cornell-box">
+            <strong>3. Budget étudiant</strong><br />
+            Vue instantanée de tes revenus, charges, épargne et reste à vivre mensuel.
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="apercu">
       <div class="card">
         <h2>Exemples interactifs (aperçu avant paiement)</h2>
-        <p class="sub">Clique sur un onglet pour voir la structure concrète incluse dans le pack.</p>
+        <p class="sub">Clique sur un onglet pour tester la structure concrète incluse dans le pack.</p>
         <div class="tabs">
           <button class="tab active" id="tabCours" type="button" onclick="switchTab('cours')">1. Suivi Semestre &amp; Partiels</button>
           <button class="tab" id="tabCornell" type="button" onclick="switchTab('cornell')">2. Fiche Méthode Cornell</button>
@@ -262,32 +304,11 @@
       </div>
     </section>
 
-    <section id="etapes">
-      <h2>Ce qu’il se passe après validation</h2>
-      <div class="grid-3">
-        <div class="card">
-          <div class="step-num">1</div>
-          <strong>Réception du lien</strong>
-          <p class="sub" style="margin:6px 0 0;">En production, un e-mail de livraison contient le lien Notion et l’archive PDF/Canva.</p>
-        </div>
-        <div class="card">
-          <div class="step-num">2</div>
-          <strong>Duplication en 30 s</strong>
-          <p class="sub" style="margin:6px 0 0;">Tu cliques sur « Dupliquer » dans Notion pour créer ta propre copie privée.</p>
-        </div>
-        <div class="card">
-          <div class="step-num">3</div>
-          <strong>Fin d’essai transparente</strong>
-          <p class="sub" style="margin:6px 0 0;">Après 7 jours, l’accès passe à 7 € selon les conditions affichées au checkout.</p>
-        </div>
-      </div>
-    </section>
-
     <section id="faq">
       <h2>Questions fréquentes</h2>
       <details>
         <summary>Puis-je tester avant de payer ?</summary>
-        <p>Oui : les exemples ci-dessus sont visibles librement, et l’offre prévoit 7 jours d’essai gratuit avant le passage à 7 € en production.</p>
+        <p>Oui : les exemples et l’aperçu visuel ci-dessus sont accessibles librement, et l’offre prévoit 7 jours d’essai gratuit avant le passage à 7 € en production.</p>
       </details>
       <details>
         <summary>Pourquoi limiter à un seul essai gratuit ?</summary>
