@@ -32,16 +32,42 @@
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
     .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      min-height: 66px;
-      flex-wrap: wrap;
+      gap: 12px;
+      min-height: 64px;
+    }
+    .left-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hamburger {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .hamburger:hover { background: var(--accent-soft); border-color: #cfd5ff; }
+    .hamburger span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
     }
     .brand {
       display: inline-flex;
@@ -52,11 +78,10 @@
       color: var(--text);
       text-decoration: none;
     }
-    .brand img { height: 34px; width: auto; border-radius: 6px; display: block; }
+    .brand img { height: 32px; width: auto; border-radius: 6px; display: block; }
     .pill-user {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid #d7dbff;
@@ -65,35 +90,90 @@
       font-size: 13px;
       font-weight: 700;
     }
-    .subnav {
-      display: flex;
-      gap: 8px;
-      padding: 10px 0 12px;
-      border-top: 1px solid #eff1f7;
-      flex-wrap: wrap;
+    /* MENU LATÉRAL (3 TRAITS) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 18, 28, 0.45);
+      display: none;
+      z-index: 40;
     }
-    .nav-btn {
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 85vw;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      z-index: 50;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .drawer-close {
+      border: none;
+      background: transparent;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--muted);
+      line-height: 1;
+    }
+    .drawer-nav { display: flex; flex-direction: column; gap: 6px; }
+    .drawer-item {
+      width: 100%;
+      text-align: left;
       background: transparent;
       border: 1px solid transparent;
-      color: var(--muted);
-      font-weight: 600;
+      padding: 11px 14px;
+      border-radius: 10px;
       font-size: 14px;
-      padding: 7px 13px;
-      border-radius: 9px;
+      font-weight: 600;
+      color: var(--text);
       cursor: pointer;
     }
-    .nav-btn:hover { background: #f2f4fa; color: var(--text); }
-    .nav-btn.active {
+    .drawer-item:hover { background: #f2f4fa; }
+    .drawer-item.active {
       background: var(--accent-soft);
       color: var(--accent);
       border-color: #d6daff;
     }
+    .drawer-section-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 14px 4px 6px;
+    }
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     main { padding: 24px 0 48px; }
     .welcome {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px 24px;
+      padding: 22px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -121,10 +201,7 @@
       cursor: pointer;
       color: var(--muted);
     }
-    .mode-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
+    .mode-btn.active { background: var(--accent); color: #fff; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .card {
@@ -133,7 +210,7 @@
       border-radius: 16px;
       padding: 20px;
     }
-    .card h2, .card h3 { margin: 0 0 10px; font-size: 17px; }
+    .card h2 { margin: 0 0 10px; font-size: 17px; }
     .muted { color: var(--muted); font-size: 13px; }
     .btn {
       display: inline-flex;
@@ -148,7 +225,6 @@
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
-      text-decoration: none;
     }
     .btn:hover { background: var(--accent-hover); }
     .btn-ghost {
@@ -201,6 +277,11 @@
       font-family: inherit;
       font-size: 14px;
       background: #fff;
+    }
+    .note-input {
+      width: 82px;
+      padding: 5px 8px;
+      font-weight: 700;
     }
     .form-inline {
       display: grid;
@@ -305,52 +386,83 @@
   </style>
 </head>
 <body>
+  <!-- MENU LATÉRAL (3 PETITS TRAITS) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleMenu(false)"></div>
+  <aside class="drawer" id="drawer" aria-label="Menu principal">
+    <div>
+      <div class="drawer-head">
+        <span class="brand" style="font-size:17px;">
+          <img src="./logo.jpg" alt="StudyFlow" style="height:28px;" onerror="this.style.display='none'" />
+          <span>StudyFlow</span>
+        </span>
+        <button class="drawer-close" type="button" onclick="toggleMenu(false)" aria-label="Fermer">&times;</button>
+      </div>
+
+      <div class="drawer-section-label">Navigation</div>
+      <nav class="drawer-nav">
+        <button class="drawer-item active" id="nav-dashboard" type="button" onclick="goTo('dashboard')">Accueil</button>
+        <button class="drawer-item" id="nav-cursus" type="button" onclick="goTo('cursus')">Modules &amp; Notes</button>
+        <button class="drawer-item" id="nav-cards" type="button" onclick="goTo('cards')">Cartes mentales &amp; Flashcards</button>
+        <button class="drawer-item" id="nav-budget" type="button" onclick="goTo('budget')">Mon budget</button>
+      </nav>
+
+      <div class="drawer-section-label">Niveau</div>
+      <div class="mode-switch" style="width:100%; display:grid; grid-template-columns:1fr 1fr;">
+        <button class="mode-btn active" id="drawerSup" type="button" onclick="setLevel('sup')">Étudiant</button>
+        <button class="mode-btn" id="drawerLycee" type="button" onclick="setLevel('lycee')">Lycéen</button>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button class="btn btn-ghost" type="button" onclick="resetDemo()">Réinitialiser mes données</button>
+    </div>
+  </aside>
+
+  <!-- BARRE DU HAUT -->
   <header class="topbar">
     <div class="wrap">
       <div class="topbar-inner">
-        <a class="brand" href="#" onclick="switchTab('dashboard'); return false;">
-          <img src="./logo.jpg" alt="StudyFlow" onerror="this.style.display='none'" />
-          <span>StudyFlow</span>
-        </a>
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <span class="pill-user" id="headerModeBadge">Mode Étudiant (Sup)</span>
-          <button class="btn btn-ghost btn-sm" type="button" onclick="resetDemo()">Réinitialiser</button>
+        <div class="left-bar">
+          <button class="hamburger" type="button" onclick="toggleMenu(true)" aria-label="Ouvrir le menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <a class="brand" href="#" onclick="switchTab('dashboard'); return false;">
+            <img src="./logo.jpg" alt="StudyFlow" onerror="this.style.display='none'" />
+            <span>StudyFlow</span>
+          </a>
         </div>
+        <span class="pill-user" id="headerModeBadge">Mode Étudiant (Sup)</span>
       </div>
-      <nav class="subnav">
-        <button class="nav-btn active" id="nav-dashboard" type="button" onclick="switchTab('dashboard')">Tableau de bord</button>
-        <button class="nav-btn" id="nav-cursus" type="button" onclick="switchTab('cursus')">Modules &amp; Matières</button>
-        <button class="nav-btn" id="nav-cards" type="button" onclick="switchTab('cards')">Cartes mentales &amp; Flashcards</button>
-        <button class="nav-btn" id="nav-budget" type="button" onclick="switchTab('budget')">Mon budget</button>
-      </nav>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="welcome">
-      <div>
-        <h1 id="welcomeTitle">Bienvenue sur ton espace StudyFlow</h1>
-        <p id="welcomeSub">Organisation adaptée aux études supérieures (modules + matières) ou au lycée.</p>
-      </div>
-      <div class="mode-switch" role="group" aria-label="Niveau scolaire">
-        <button class="mode-btn active" id="btnSup" type="button" onclick="setLevel('sup')">Étudiant (Sup)</button>
-        <button class="mode-btn" id="btnLycee" type="button" onclick="setLevel('lycee')">Lycéen</button>
-      </div>
-    </section>
-
-    <!-- ONGLET 1 : ACCUEIL / TABLEAU DE BORD -->
+    <!-- PAGE D'ACCUEIL -->
     <section id="panel-dashboard" class="tab-panel active">
+      <div class="welcome">
+        <div>
+          <h1>Bienvenue sur StudyFlow</h1>
+          <p id="welcomeSub">Ouvre le menu (≡) en haut à gauche pour modifier tes notes, créer des cartes mentales ou gérer ton budget.</p>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Niveau scolaire">
+          <button class="mode-btn active" id="btnSup" type="button" onclick="setLevel('sup')">Étudiant (Sup)</button>
+          <button class="mode-btn" id="btnLycee" type="button" onclick="setLevel('lycee')">Lycéen</button>
+        </div>
+      </div>
+
       <div class="grid-2" style="margin-bottom:16px;">
         <div class="card">
           <h2>Accès rapide</h2>
           <div class="stack">
-            <button class="btn" type="button" onclick="switchTab('cursus')">Gérer mes modules &amp; matières</button>
+            <button class="btn" type="button" onclick="switchTab('cursus')">Modifier mes modules &amp; notes</button>
             <button class="btn btn-ghost" type="button" onclick="switchTab('cards')">Importer un fichier → Carte mentale / Flashcards</button>
-            <button class="btn btn-ghost" type="button" onclick="switchTab('budget')">Ouvrir le suivi budget étudiant</button>
+            <button class="btn btn-ghost" type="button" onclick="switchTab('budget')">Ouvrir mon budget</button>
           </div>
         </div>
         <div class="card">
-          <h2>Planning de révisions</h2>
+          <h2>Mes moyennes &amp; modules</h2>
           <div class="stack" id="dashPlanning"></div>
         </div>
       </div>
@@ -363,7 +475,7 @@
             <span id="dashMasteredPct">0%</span>
           </div>
           <div class="progress-wrap"><div class="progress-bar" id="dashMasteredBar"></div></div>
-          <p class="muted" id="dashCardsHint">Importe un cours dans l’onglet Cartes mentales &amp; Flashcards pour générer tes cartes.</p>
+          <p class="muted">Importe un cours dans l’onglet Cartes mentales &amp; Flashcards pour générer tes cartes.</p>
         </div>
         <div class="card">
           <h2>Suivi budget étudiant</h2>
@@ -376,21 +488,21 @@
       </div>
     </section>
 
-    <!-- ONGLET 2 : MODULES & MATIÈRES (SUP & LYCÉE) -->
+    <!-- MODULES & NOTES -->
     <section id="panel-cursus" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
           <div>
-            <h2 id="cursusTitle" style="margin:0;">Modules &amp; matières (Études sup)</h2>
-            <p class="muted" id="cursusDesc" style="margin:2px 0 0;">Ajoute autant de modules que nécessaire, puis place tes matières et coefficients à l’intérieur.</p>
+            <h2 id="cursusTitle" style="margin:0;">Modules &amp; Notes (Études sup)</h2>
+            <p class="muted" id="cursusDesc" style="margin:2px 0 0;">Modifie directement une note dans le tableau : la moyenne se recalcule tout de suite.</p>
           </div>
           <span class="badge badge-ok" id="globalAvgBadge">Moyenne globale : — / 20</span>
         </div>
 
         <div id="supAddModuleBox" class="form-inline">
           <div>
-            <label for="newModuleName">Nouveau module (ex. Module 4 — Gestion)</label>
-            <input id="newModuleName" placeholder="Ex. UE3 — Marketing & Vente" />
+            <label for="newModuleName">Nouveau module</label>
+            <input id="newModuleName" placeholder="Ex. Module 4 — Marketing" />
           </div>
           <div>
             <label for="newModuleCoef">Coeff. module</label>
@@ -405,15 +517,15 @@
       <div id="cursusContainer"></div>
     </section>
 
-    <!-- ONGLET 3 : CARTES MENTALES & FLASHCARDS -->
+    <!-- CARTES MENTALES & FLASHCARDS -->
     <section id="panel-cards" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
-        <h2>Importer un fichier pour créer carte mentale &amp; flashcards</h2>
-        <p class="muted">Formats supportés : <code>.txt</code>, <code>.md</code>, <code>.csv</code>, <code>.json</code>. Les titres/lignes sont transformés en branches de carte mentale et en cartes questions/réponses.</p>
+        <h2>Importer un fichier → Carte mentale &amp; Flashcards</h2>
+        <p class="muted">Formats supportés : <code>.txt</code>, <code>.md</code>, <code>.csv</code>, <code>.json</code>. Les titres deviennent des branches et les lignes deviennent des flashcards.</p>
 
         <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
           <strong>Clique ici ou glisse ton fichier de cours</strong>
-          <div class="muted" style="margin-top:4px;">Astuce : utilise des tirets (-), deux-points (:) ou des titres (#) pour de meilleures branches.</div>
+          <div class="muted" style="margin-top:4px;">Astuce : utilise des tirets (-), deux-points (:) ou des titres (#).</div>
           <input id="fileInput" type="file" accept=".txt,.md,.csv,.json" style="display:none;" onchange="handleFileUpload(event)" />
         </div>
 
@@ -423,7 +535,7 @@
             <input id="mapTopic" placeholder="Ex. Droit des contrats" />
           </div>
           <div>
-            <label for="manualQ">Ou ajouter une flashcard (Question)</label>
+            <label for="manualQ">Ajouter une flashcard (Question)</label>
             <input id="manualQ" placeholder="Définir l'amortissement" />
           </div>
           <div>
@@ -453,10 +565,10 @@
       </div>
     </section>
 
-    <!-- ONGLET 4 : BUDGET -->
+    <!-- BUDGET -->
     <section id="panel-budget" class="tab-panel">
       <div class="card">
-        <h2>Suivi budget étudiant</h2>
+        <h2>Mon budget étudiant</h2>
         <div class="form-inline" style="margin-bottom:16px;">
           <div><label for="bIncome">Revenus (€)</label><input id="bIncome" type="number" value="850" oninput="updateBudget()" /></div>
           <div><label for="bCharges">Charges fixes (€)</label><input id="bCharges" type="number" value="420" oninput="updateBudget()" /></div>
@@ -473,7 +585,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY = 'studyflow_v2_state';
+    const STORAGE_KEY = 'studyflow_v3_state';
 
     const DEFAULT_STATE = {
       level: 'sup',
@@ -483,8 +595,8 @@
           name: 'Module 1 — Comptabilité & Finance',
           coef: 3,
           courses: [
-            { name: 'Comptabilité générale', coef: 3, note: 14, status: 'En cours' },
-            { name: 'Analyse financière', coef: 2, note: 13, status: 'Validé' }
+            { name: 'Comptabilité générale', coef: 3, note: 14 },
+            { name: 'Analyse financière', coef: 2, note: 13 }
           ]
         },
         {
@@ -492,8 +604,8 @@
           name: 'Module 2 — Droit & Économie',
           coef: 2,
           courses: [
-            { name: 'Droit des obligations', coef: 2, note: 15, status: 'En cours' },
-            { name: 'Économie générale', coef: 2, note: 12.5, status: 'À réviser' }
+            { name: 'Droit des obligations', coef: 2, note: 15 },
+            { name: 'Économie générale', coef: 2, note: 12.5 }
           ]
         },
         {
@@ -501,15 +613,15 @@
           name: 'Module 3 — Gestion & Projet',
           coef: 2,
           courses: [
-            { name: 'Gestion de projet', coef: 2, note: 16, status: 'Validé' }
+            { name: 'Gestion de projet', coef: 2, note: 16 }
           ]
         }
       ],
       lyceeCourses: [
-        { name: 'Mathématiques', coef: 5, note: 14.5, status: 'En cours' },
-        { name: 'Histoire-Géographie', coef: 4, note: 15, status: 'Validé' },
-        { name: 'Français / Philo', coef: 4, note: 13, status: 'À réviser' },
-        { name: 'Langue vivante A', coef: 3, note: 16, status: 'Validé' }
+        { name: 'Mathématiques', coef: 5, note: 14.5 },
+        { name: 'Histoire-Géographie', coef: 4, note: 15 },
+        { name: 'Français / Philo', coef: 4, note: 13 },
+        { name: 'Langue vivante A', coef: 3, note: 16 }
       ],
       mapTopic: 'Révisions du semestre',
       branches: [
@@ -537,6 +649,16 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
+    function toggleMenu(open) {
+      document.getElementById('drawer').classList.toggle('open', open);
+      document.getElementById('drawerBackdrop').classList.toggle('open', open);
+    }
+
+    function goTo(tab) {
+      switchTab(tab);
+      toggleMenu(false);
+    }
+
     function switchTab(tab) {
       ['dashboard', 'cursus', 'cards', 'budget'].forEach(id => {
         document.getElementById('panel-' + id).classList.toggle('active', id === tab);
@@ -558,13 +680,13 @@
       state.supModules.push({ id: 'm_' + Date.now(), name, coef, courses: [] });
       document.getElementById('newModuleName').value = '';
       saveState();
-      renderCursus();
+      renderAll();
     }
 
     function removeModule(idx) {
       state.supModules.splice(idx, 1);
       saveState();
-      renderCursus();
+      renderAll();
     }
 
     function addCourseToModule(modIdx) {
@@ -575,16 +697,24 @@
       const coef = parseFloat(coefEl.value) || 1;
       const note = parseFloat(noteEl.value);
       if (!name || isNaN(note)) return;
-      state.supModules[modIdx].courses.push({ name, coef, note, status: 'En cours' });
+      state.supModules[modIdx].courses.push({ name, coef, note });
       nameEl.value = '';
       saveState();
-      renderCursus();
+      renderAll();
+    }
+
+    function updateSupNote(modIdx, cIdx, val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      state.supModules[modIdx].courses[cIdx].note = Math.min(20, Math.max(0, num));
+      saveState();
+      renderAll();
     }
 
     function removeCourseFromModule(modIdx, cIdx) {
       state.supModules[modIdx].courses.splice(cIdx, 1);
       saveState();
-      renderCursus();
+      renderAll();
     }
 
     function addLyceeCourse() {
@@ -595,16 +725,24 @@
       const coef = parseFloat(coefEl.value) || 1;
       const note = parseFloat(noteEl.value);
       if (!name || isNaN(note)) return;
-      state.lyceeCourses.push({ name, coef, note, status: 'En cours' });
+      state.lyceeCourses.push({ name, coef, note });
       nameEl.value = '';
       saveState();
-      renderCursus();
+      renderAll();
+    }
+
+    function updateLyceeNote(idx, val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      state.lyceeCourses[idx].note = Math.min(20, Math.max(0, num));
+      saveState();
+      renderAll();
     }
 
     function removeLyceeCourse(idx) {
       state.lyceeCourses.splice(idx, 1);
       saveState();
-      renderCursus();
+      renderAll();
     }
 
     function calcWeighted(list) {
@@ -617,15 +755,11 @@
       const isSup = state.level === 'sup';
       document.getElementById('btnSup').classList.toggle('active', isSup);
       document.getElementById('btnLycee').classList.toggle('active', !isSup);
+      document.getElementById('drawerSup').classList.toggle('active', isSup);
+      document.getElementById('drawerLycee').classList.toggle('active', !isSup);
       document.getElementById('headerModeBadge').textContent = isSup ? 'Mode Étudiant (Sup)' : 'Mode Lycéen';
-      document.getElementById('welcomeSub').textContent = isSup
-        ? 'Organisation par modules contenant plusieurs matières (ex. 3 modules et leurs UE).'
-        : 'Organisation directe par matières et coefficients pour le lycée.';
       document.getElementById('supAddModuleBox').style.display = isSup ? 'grid' : 'none';
-      document.getElementById('cursusTitle').textContent = isSup ? 'Modules & matières (Études sup)' : 'Matières du lycée';
-      document.getElementById('cursusDesc').textContent = isSup
-        ? 'Ajoute tes modules puis les matières à l’intérieur de chaque module.'
-        : 'Ajoute tes matières, coefficients et notes.';
+      document.getElementById('cursusTitle').textContent = isSup ? 'Modules & Notes (Études sup)' : 'Matières & Notes (Lycée)';
 
       const container = document.getElementById('cursusContainer');
       if (isSup) {
@@ -646,13 +780,13 @@
                 </div>
               </div>
               <table>
-                <thead><tr><th>Matière</th><th>Coeff.</th><th>Note</th><th></th></tr></thead>
+                <thead><tr><th>Matière</th><th>Coeff.</th><th>Note / 20</th><th></th></tr></thead>
                 <tbody>
                   ${mod.courses.map((c, cIdx) => `
                     <tr>
                       <td>${escapeHtml(c.name)}</td>
                       <td>${c.coef}</td>
-                      <td>${c.note}/20</td>
+                      <td><input class="note-input" type="number" min="0" max="20" step="0.25" value="${c.note}" onchange="updateSupNote(${mIdx},${cIdx},this.value)" /></td>
                       <td><button class="btn btn-ghost btn-sm" onclick="removeCourseFromModule(${mIdx},${cIdx})">×</button></td>
                     </tr>
                   `).join('') || '<tr><td colspan="4" class="muted">Aucune matière dans ce module.</td></tr>'}
@@ -661,7 +795,7 @@
               <div class="form-inline">
                 <div><label>Matière</label><input id="cName_${mIdx}" placeholder="Ex. Fiscalité" /></div>
                 <div><label>Coeff.</label><input id="cCoef_${mIdx}" type="number" min="0.5" step="0.5" value="2" /></div>
-                <div><label>Note / 20</label><input id="cNote_${mIdx}" type="number" min="0" max="20" step="0.5" value="14" /></div>
+                <div><label>Note / 20</label><input id="cNote_${mIdx}" type="number" min="0" max="20" step="0.25" value="14" /></div>
                 <div><button class="btn btn-sm" onclick="addCourseToModule(${mIdx})">+ Matière</button></div>
               </div>
             </div>
@@ -674,13 +808,13 @@
         container.innerHTML = `
           <div class="card">
             <table>
-              <thead><tr><th>Matière</th><th>Coeff.</th><th>Note</th><th></th></tr></thead>
+              <thead><tr><th>Matière</th><th>Coeff.</th><th>Note / 20</th><th></th></tr></thead>
               <tbody>
                 ${state.lyceeCourses.map((c, i) => `
                   <tr>
                     <td>${escapeHtml(c.name)}</td>
                     <td>${c.coef}</td>
-                    <td>${c.note}/20</td>
+                    <td><input class="note-input" type="number" min="0" max="20" step="0.25" value="${c.note}" onchange="updateLyceeNote(${i},this.value)" /></td>
                     <td><button class="btn btn-ghost btn-sm" onclick="removeLyceeCourse(${i})">×</button></td>
                   </tr>
                 `).join('')}
@@ -689,7 +823,7 @@
             <div class="form-inline">
               <div><label>Matière</label><input id="lName" placeholder="Ex. Physique-Chimie" /></div>
               <div><label>Coeff.</label><input id="lCoef" type="number" min="1" step="1" value="4" /></div>
-              <div><label>Note / 20</label><input id="lNote" type="number" min="0" max="20" step="0.5" value="14" /></div>
+              <div><label>Note / 20</label><input id="lNote" type="number" min="0" max="20" step="0.25" value="14" /></div>
               <div><button class="btn btn-sm" onclick="addLyceeCourse()">+ Ajouter</button></div>
             </div>
           </div>
@@ -708,8 +842,7 @@
 
     function parseUploadedText(filename, text) {
       const topicInput = document.getElementById('mapTopic');
-      const topic = (topicInput.value.trim() || filename.replace(/\.[^.]+$/, ''));
-      state.mapTopic = topic;
+      state.mapTopic = topicInput.value.trim() || filename.replace(/\.[^.]+$/, '');
 
       const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const branches = [];
@@ -764,6 +897,7 @@
       state.flashcards[i].mastered = !state.flashcards[i].mastered;
       saveState();
       renderCards();
+      renderDashboard();
     }
 
     function renderCards() {
@@ -829,17 +963,20 @@
     function renderDashboard() {
       const planning = document.getElementById('dashPlanning');
       if (state.level === 'sup') {
-        planning.innerHTML = state.supModules.slice(0, 3).map(m => `
-          <div class="row-item">
-            <span><strong>${escapeHtml(m.name)}</strong> • ${m.courses.length} matière(s)</span>
-            <span class="badge badge-ok">Coeff. ${m.coef}</span>
-          </div>
-        `).join('');
+        planning.innerHTML = state.supModules.slice(0, 4).map(m => {
+          const avg = calcWeighted(m.courses);
+          return `
+            <div class="row-item">
+              <span><strong>${escapeHtml(m.name)}</strong> • ${m.courses.length} matière(s)</span>
+              <span class="badge badge-ok">${avg !== null ? avg.toFixed(2) + '/20' : '—'}</span>
+            </div>
+          `;
+        }).join('');
       } else {
-        planning.innerHTML = state.lyceeCourses.slice(0, 3).map(c => `
+        planning.innerHTML = state.lyceeCourses.slice(0, 4).map(c => `
           <div class="row-item">
-            <span><strong>${escapeHtml(c.name)}</strong></span>
-            <span class="badge badge-ok">Coeff. ${c.coef}</span>
+            <span><strong>${escapeHtml(c.name)}</strong> • Coeff. ${c.coef}</span>
+            <span class="badge badge-ok">${c.note}/20</span>
           </div>
         `).join('');
       }
@@ -863,6 +1000,7 @@
       localStorage.removeItem(STORAGE_KEY);
       state = structuredClone(DEFAULT_STATE);
       renderAll();
+      toggleMenu(false);
     }
 
     function escapeHtml(str) {
