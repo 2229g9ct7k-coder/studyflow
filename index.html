@@ -8,6 +8,7 @@
     :root {
       --bg: #f4f5f9;
       --surface: #ffffff;
+      --surface-alt: #fafbfe;
       --text: #151821;
       --muted: #5c6274;
       --border: #dfe3ee;
@@ -18,6 +19,25 @@
       --ok-soft: #e8f7ef;
       --warn: #9a5b00;
       --warn-soft: #fff4e0;
+      --danger: #b42318;
+      --danger-soft: #fee4e2;
+    }
+    [data-theme="dark"] {
+      --bg: #0f1117;
+      --surface: #171a24;
+      --surface-alt: #1f2330;
+      --text: #f0f2f8;
+      --muted: #9aa2b6;
+      --border: #2c3144;
+      --accent: #7a68ff;
+      --accent-hover: #6754f5;
+      --accent-soft: #252242;
+      --ok: #4ade80;
+      --ok-soft: #132c1f;
+      --warn: #fbbf24;
+      --warn-soft: #312510;
+      --danger: #f87171;
+      --danger-soft: #361618;
     }
     * { box-sizing: border-box; }
     body {
@@ -26,6 +46,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
     }
     .topbar {
       background: var(--surface);
@@ -34,7 +55,7 @@
       top: 0;
       z-index: 30;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
     .topbar-inner {
       display: flex;
       align-items: center;
@@ -42,11 +63,8 @@
       gap: 12px;
       min-height: 64px;
     }
-    .left-bar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .left-bar { display: flex; align-items: center; gap: 12px; }
+    .right-bar { display: flex; align-items: center; gap: 8px; }
     .hamburger {
       width: 40px;
       height: 40px;
@@ -61,14 +79,8 @@
       cursor: pointer;
       padding: 0;
     }
-    .hamburger:hover { background: var(--accent-soft); border-color: #cfd5ff; }
-    .hamburger span {
-      display: block;
-      width: 18px;
-      height: 2px;
-      background: var(--text);
-      border-radius: 2px;
-    }
+    .hamburger:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .hamburger span { display: block; width: 18px; height: 2px; background: var(--text); border-radius: 2px; }
     .brand {
       display: inline-flex;
       align-items: center;
@@ -84,17 +96,16 @@
       align-items: center;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid #d7dbff;
+      border: 1px solid var(--border);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
     }
-    /* MENU LATÉRAL (3 TRAITS) */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 18, 28, 0.45);
+      background: rgba(10, 12, 20, 0.5);
       display: none;
       z-index: 40;
     }
@@ -104,14 +115,15 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: 280px;
-      max-width: 85vw;
+      width: 290px;
+      max-width: 86vw;
       background: var(--surface);
       border-right: 1px solid var(--border);
       padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow-y: auto;
       transform: translateX(-100%);
       transition: transform 0.22s ease;
       z-index: 50;
@@ -123,36 +135,25 @@
       justify-content: space-between;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .drawer-close {
-      border: none;
-      background: transparent;
-      font-size: 24px;
-      cursor: pointer;
-      color: var(--muted);
-      line-height: 1;
-    }
+    .drawer-close { border: none; background: transparent; font-size: 24px; cursor: pointer; color: var(--muted); }
     .drawer-nav { display: flex; flex-direction: column; gap: 6px; }
     .drawer-item {
       width: 100%;
       text-align: left;
       background: transparent;
       border: 1px solid transparent;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
       color: var(--text);
       cursor: pointer;
     }
-    .drawer-item:hover { background: #f2f4fa; }
-    .drawer-item.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: #d6daff;
-    }
-    .drawer-section-label {
+    .drawer-item:hover { background: var(--surface-alt); }
+    .drawer-item.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .drawer-label {
       font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
@@ -163,11 +164,11 @@
     .drawer-footer {
       border-top: 1px solid var(--border);
       padding-top: 12px;
+      margin-top: 16px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-
     main { padding: 24px 0 48px; }
     .welcome {
       background: var(--surface);
@@ -194,7 +195,7 @@
     .mode-btn {
       border: none;
       background: transparent;
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 9px;
       font-weight: 700;
       font-size: 13px;
@@ -227,12 +228,8 @@
       cursor: pointer;
     }
     .btn:hover { background: var(--accent-hover); }
-    .btn-ghost {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-ghost:hover { background: #f4f5fa; }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: var(--surface-alt); }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
     .stack { display: flex; flex-direction: column; gap: 10px; }
     .row-item {
@@ -240,32 +237,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: #fafbfe;
+      background: var(--surface-alt);
       flex-wrap: wrap;
     }
-    .progress-wrap {
-      height: 10px;
-      background: #e9ecf5;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 10px 0;
-    }
-    .progress-bar {
-      height: 100%;
-      background: var(--accent);
-      width: 0%;
-      transition: width 0.25s ease;
-    }
+    .progress-wrap { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 10px 0; }
+    .progress-bar { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; }
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .kpi-box {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      background: #fafbfe;
-    }
+    .kpi-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface-alt); }
     .kpi-box span { font-size: 12px; color: var(--muted); display: block; }
     .kpi-box strong { font-size: 20px; color: var(--text); }
     label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
@@ -276,16 +257,13 @@
       border: 1px solid var(--border);
       font-family: inherit;
       font-size: 14px;
-      background: #fff;
+      background: var(--surface);
+      color: var(--text);
     }
-    .note-input {
-      width: 82px;
-      padding: 5px 8px;
-      font-weight: 700;
-    }
+    .note-input { width: 82px; padding: 5px 8px; font-weight: 700; }
     .form-inline {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 10px;
       align-items: end;
       margin-top: 12px;
@@ -294,7 +272,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      background: #fcfcfd;
+      background: var(--surface);
       margin-bottom: 14px;
     }
     .module-head {
@@ -307,82 +285,46 @@
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .badge-ok { background: var(--ok-soft); color: var(--ok); }
     .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { background: #f4f5fb; color: var(--muted); }
+    th { background: var(--surface-alt); color: var(--muted); }
     .dropzone {
-      border: 2px dashed #c8cff0;
-      background: #f8f9ff;
+      border: 2px dashed var(--border);
+      background: var(--surface-alt);
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px;
       text-align: center;
       cursor: pointer;
     }
     .dropzone.drag { border-color: var(--accent); background: var(--accent-soft); }
-    .mindmap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      padding: 12px 0;
-    }
-    .mm-root {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 800;
-      padding: 12px 20px;
-      border-radius: 14px;
-      font-size: 15px;
-    }
-    .mm-branches {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      width: 100%;
-    }
-    .mm-node {
-      background: #fff;
-      border: 1px solid #cfd5ef;
-      border-top: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
+    .mindmap { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 12px 0; }
+    .mm-root { background: var(--accent); color: #fff; font-weight: 800; padding: 12px 20px; border-radius: 14px; font-size: 15px; }
+    .mm-branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; width: 100%; }
+    .mm-node { background: var(--surface-alt); border: 1px solid var(--border); border-top: 4px solid var(--accent); border-radius: 12px; padding: 12px 14px; }
     .mm-node strong { display: block; margin-bottom: 6px; font-size: 14px; }
     .mm-node ul { margin: 0; padding-left: 16px; font-size: 13px; color: var(--muted); }
     .flashcard {
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      background: #fff;
+      background: var(--surface-alt);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
     }
     .flash-q { font-weight: 700; font-size: 15px; }
-    .flash-a {
-      background: var(--accent-soft);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
-      display: none;
-    }
+    .flash-a { background: var(--accent-soft); color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: 13px; display: none; }
     .flash-a.show { display: block; }
+    .timer-display { font-size: 52px; font-weight: 800; text-align: center; letter-spacing: 0.04em; margin: 14px 0; color: var(--accent); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-    @media (max-width: 900px) {
-      .grid-2, .grid-3, .kpi-grid { grid-template-columns: 1fr; }
-    }
+    .done-task { text-decoration: line-through; opacity: 0.55; }
+    @media (max-width: 900px) { .grid-2, .grid-3, .kpi-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -398,23 +340,32 @@
         <button class="drawer-close" type="button" onclick="toggleMenu(false)" aria-label="Fermer">&times;</button>
       </div>
 
-      <div class="drawer-section-label">Navigation</div>
+      <div class="drawer-label">Navigation</div>
       <nav class="drawer-nav">
         <button class="drawer-item active" id="nav-dashboard" type="button" onclick="goTo('dashboard')">Accueil</button>
         <button class="drawer-item" id="nav-cursus" type="button" onclick="goTo('cursus')">Modules &amp; Notes</button>
         <button class="drawer-item" id="nav-cards" type="button" onclick="goTo('cards')">Cartes mentales &amp; Flashcards</button>
+        <button class="drawer-item" id="nav-focus" type="button" onclick="goTo('focus')">Focus &amp; Deadlines</button>
         <button class="drawer-item" id="nav-budget" type="button" onclick="goTo('budget')">Mon budget</button>
       </nav>
 
-      <div class="drawer-section-label">Niveau</div>
+      <div class="drawer-label">Niveau</div>
       <div class="mode-switch" style="width:100%; display:grid; grid-template-columns:1fr 1fr;">
         <button class="mode-btn active" id="drawerSup" type="button" onclick="setLevel('sup')">Étudiant</button>
         <button class="mode-btn" id="drawerLycee" type="button" onclick="setLevel('lycee')">Lycéen</button>
       </div>
+
+      <div class="drawer-label">Apparence &amp; Données</div>
+      <div class="stack">
+        <button class="btn btn-ghost" type="button" onclick="toggleTheme()" id="themeBtn">Mode sombre</button>
+        <button class="btn btn-ghost" type="button" onclick="exportBackup()">Télécharger ma sauvegarde</button>
+        <button class="btn btn-ghost" type="button" onclick="document.getElementById('restoreInput').click()">Restaurer une sauvegarde</button>
+        <input id="restoreInput" type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+      </div>
     </div>
 
     <div class="drawer-footer">
-      <button class="btn btn-ghost" type="button" onclick="resetDemo()">Réinitialiser mes données</button>
+      <button class="btn btn-ghost" type="button" onclick="resetDemo()">Réinitialiser tout</button>
     </div>
   </aside>
 
@@ -424,29 +375,30 @@
       <div class="topbar-inner">
         <div class="left-bar">
           <button class="hamburger" type="button" onclick="toggleMenu(true)" aria-label="Ouvrir le menu">
-            <span></span>
-            <span></span>
-            <span></span>
+            <span></span><span></span><span></span>
           </button>
           <a class="brand" href="#" onclick="switchTab('dashboard'); return false;">
             <img src="./logo.jpg" alt="StudyFlow" onerror="this.style.display='none'" />
             <span>StudyFlow</span>
           </a>
         </div>
-        <span class="pill-user" id="headerModeBadge">Mode Étudiant (Sup)</span>
+        <div class="right-bar">
+          <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTheme()" id="topThemeBtn">Sombre</button>
+          <span class="pill-user" id="headerModeBadge">Étudiant (Sup)</span>
+        </div>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- PAGE D'ACCUEIL -->
+    <!-- ACCUEIL -->
     <section id="panel-dashboard" class="tab-panel active">
       <div class="welcome">
         <div>
           <h1>Bienvenue sur StudyFlow</h1>
-          <p id="welcomeSub">Ouvre le menu (≡) en haut à gauche pour modifier tes notes, créer des cartes mentales ou gérer ton budget.</p>
+          <p>Ouvre le menu (≡) en haut à gauche pour modifier tes notes, réviser en mode express, lancer un Pomodoro ou gérer ton budget.</p>
         </div>
-        <div class="mode-switch" role="group" aria-label="Niveau scolaire">
+        <div class="mode-switch">
           <button class="mode-btn active" id="btnSup" type="button" onclick="setLevel('sup')">Étudiant (Sup)</button>
           <button class="mode-btn" id="btnLycee" type="button" onclick="setLevel('lycee')">Lycéen</button>
         </div>
@@ -456,33 +408,38 @@
         <div class="card">
           <h2>Accès rapide</h2>
           <div class="stack">
-            <button class="btn" type="button" onclick="switchTab('cursus')">Modifier mes modules &amp; notes</button>
-            <button class="btn btn-ghost" type="button" onclick="switchTab('cards')">Importer un fichier → Carte mentale / Flashcards</button>
-            <button class="btn btn-ghost" type="button" onclick="switchTab('budget')">Ouvrir mon budget</button>
+            <button class="btn" type="button" onclick="switchTab('cursus')">Modules, notes &amp; simulateur cible</button>
+            <button class="btn btn-ghost" type="button" onclick="switchTab('cards')">Cartes mentales &amp; Flashcards express</button>
+            <button class="btn btn-ghost" type="button" onclick="switchTab('focus')">Timer Pomodoro &amp; Deadlines</button>
+            <button class="btn btn-ghost" type="button" onclick="switchTab('budget')">Budget &amp; dépenses ponctuelles</button>
           </div>
         </div>
         <div class="card">
-          <h2>Mes moyennes &amp; modules</h2>
-          <div class="stack" id="dashPlanning"></div>
+          <h2>Aperçu des échéances urgentes</h2>
+          <div class="stack" id="dashDeadlines"></div>
         </div>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-3">
         <div class="card">
-          <h2>Progression des flashcards</h2>
+          <h2>Moyennes &amp; modules</h2>
+          <div class="stack" id="dashPlanning"></div>
+        </div>
+        <div class="card">
+          <h2>Flashcards maîtrisées</h2>
           <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;">
-            <span id="dashMasteredText">0 / 0 maîtrisées</span>
+            <span id="dashMasteredText">0 / 0</span>
             <span id="dashMasteredPct">0%</span>
           </div>
           <div class="progress-wrap"><div class="progress-bar" id="dashMasteredBar"></div></div>
-          <p class="muted">Importe un cours dans l’onglet Cartes mentales &amp; Flashcards pour générer tes cartes.</p>
+          <p class="muted" id="dashPomodoro">Sessions Pomodoro aujourd’hui : 0</p>
         </div>
         <div class="card">
-          <h2>Suivi budget étudiant</h2>
+          <h2>Reste à vivre réel</h2>
           <div class="row-item"><span>Revenus</span><strong id="dashIncome">0 €</strong></div>
-          <div class="row-item" style="margin-top:8px;"><span>Charges &amp; épargne</span><strong id="dashSpent">0 €</strong></div>
-          <div class="row-item" style="margin-top:8px; background:var(--ok-soft); border-color:#bfe8d1;">
-            <span>Reste à vivre</span><strong id="dashRemain" style="color:var(--ok);">0 €</strong>
+          <div class="row-item" style="margin-top:8px;"><span>Charges + épargne + dépenses</span><strong id="dashSpent">0 €</strong></div>
+          <div class="row-item" style="margin-top:8px; background:var(--ok-soft); border-color:transparent;">
+            <span>Disponible</span><strong id="dashRemain" style="color:var(--ok);">0 €</strong>
           </div>
         </div>
       </div>
@@ -493,24 +450,39 @@
       <div class="card" style="margin-bottom:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
           <div>
-            <h2 id="cursusTitle" style="margin:0;">Modules &amp; Notes (Études sup)</h2>
-            <p class="muted" id="cursusDesc" style="margin:2px 0 0;">Modifie directement une note dans le tableau : la moyenne se recalcule tout de suite.</p>
+            <h2 id="cursusTitle" style="margin:0;">Modules &amp; Notes</h2>
+            <p class="muted" style="margin:2px 0 0;">Sélectionne un semestre et modifie tes notes directement dans le tableau.</p>
           </div>
-          <span class="badge badge-ok" id="globalAvgBadge">Moyenne globale : — / 20</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <div class="mode-switch">
+              <button class="mode-btn active" id="semS1" type="button" onclick="setSemester('S1')">S1</button>
+              <button class="mode-btn" id="semS2" type="button" onclick="setSemester('S2')">S2</button>
+              <button class="mode-btn" id="semYear" type="button" onclick="setSemester('Année')">Année</button>
+            </div>
+            <span class="badge badge-ok" id="globalAvgBadge">Moyenne : — / 20</span>
+          </div>
         </div>
 
         <div id="supAddModuleBox" class="form-inline">
-          <div>
-            <label for="newModuleName">Nouveau module</label>
-            <input id="newModuleName" placeholder="Ex. Module 4 — Marketing" />
-          </div>
-          <div>
-            <label for="newModuleCoef">Coeff. module</label>
-            <input id="newModuleCoef" type="number" min="1" step="0.5" value="2" />
-          </div>
-          <div>
-            <button class="btn" type="button" onclick="addModule()">+ Ajouter le module</button>
-          </div>
+          <div><label for="newModuleName">Nouveau module</label><input id="newModuleName" placeholder="Ex. Module 4 — Marketing" /></div>
+          <div><label for="newModuleCoef">Coeff. module</label><input id="newModuleCoef" type="number" min="1" step="0.5" value="2" /></div>
+          <div><button class="btn" type="button" onclick="addModule()">+ Ajouter module</button></div>
+        </div>
+      </div>
+
+      <!-- SIMULATEUR DE NOTE CIBLE -->
+      <div class="card" style="margin-bottom:16px;">
+        <h2>Simulateur de note cible</h2>
+        <p class="muted">Calcule la note minimale à obtenir au prochain examen pour atteindre la moyenne voulue.</p>
+        <div class="form-inline">
+          <div><label for="simCurrent">Moyenne actuelle (/20)</label><input id="simCurrent" type="number" min="0" max="20" step="0.25" value="11.5" oninput="calcTarget()" /></div>
+          <div><label for="simDoneCoef">Coeff. déjà passés</label><input id="simDoneCoef" type="number" min="0.5" step="0.5" value="3" oninput="calcTarget()" /></div>
+          <div><label for="simNextCoef">Coeff. prochain exam</label><input id="simNextCoef" type="number" min="0.5" step="0.5" value="2" oninput="calcTarget()" /></div>
+          <div><label for="simGoal">Moyenne visée (/20)</label><input id="simGoal" type="number" min="0" max="20" step="0.25" value="13" oninput="calcTarget()" /></div>
+        </div>
+        <div class="row-item" style="margin-top:12px;">
+          <span>Note minimale à viser au prochain examen :</span>
+          <strong id="simResult" style="font-size:18px; color:var(--accent);">15.25 / 20</strong>
         </div>
       </div>
 
@@ -520,30 +492,50 @@
     <!-- CARTES MENTALES & FLASHCARDS -->
     <section id="panel-cards" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
-        <h2>Importer un fichier → Carte mentale &amp; Flashcards</h2>
-        <p class="muted">Formats supportés : <code>.txt</code>, <code>.md</code>, <code>.csv</code>, <code>.json</code>. Les titres deviennent des branches et les lignes deviennent des flashcards.</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <h2 style="margin:0;">Importer un fichier → Carte mentale &amp; Flashcards</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" type="button" onclick="exportDeck()">Exporter deck (.json)</button>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="document.getElementById('deckImportInput').click()">Importer deck (.json)</button>
+            <input id="deckImportInput" type="file" accept=".json" style="display:none;" onchange="importDeck(event)" />
+          </div>
+        </div>
+        <p class="muted">Glisse un fichier <code>.txt</code>, <code>.md</code>, <code>.csv</code> ou <code>.json</code> pour générer automatiquement la carte mentale et les cartes.</p>
 
         <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
           <strong>Clique ici ou glisse ton fichier de cours</strong>
-          <div class="muted" style="margin-top:4px;">Astuce : utilise des tirets (-), deux-points (:) ou des titres (#).</div>
+          <div class="muted" style="margin-top:4px;">Astuce : utilise des titres (#), des deux-points (:) ou des tirets (-).</div>
           <input id="fileInput" type="file" accept=".txt,.md,.csv,.json" style="display:none;" onchange="handleFileUpload(event)" />
         </div>
 
         <div class="form-inline">
-          <div>
-            <label for="mapTopic">Titre de la carte mentale</label>
-            <input id="mapTopic" placeholder="Ex. Droit des contrats" />
+          <div><label for="mapTopic">Titre de la carte mentale</label><input id="mapTopic" placeholder="Ex. Droit des contrats" /></div>
+          <div><label for="manualQ">Question</label><input id="manualQ" placeholder="Définir l'amortissement" /></div>
+          <div><label for="manualA">Réponse</label><input id="manualA" placeholder="Constatation comptable de la dépréciation" /></div>
+          <div><button class="btn" type="button" onclick="addManualFlashcard()">+ Ajouter carte</button></div>
+        </div>
+      </div>
+
+      <!-- MODE RÉVISION EXPRESS -->
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h2 style="margin:0;">Mode révision express</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer;">
+              <input type="checkbox" id="filterReviewOnly" style="width:auto;" onchange="startSession()" />
+              Uniquement « À revoir »
+            </label>
+            <span class="badge badge-ok" id="streakBadge">Série : 0</span>
+            <button class="btn btn-sm" type="button" onclick="startSession()">Lancer / Mélanger</button>
           </div>
-          <div>
-            <label for="manualQ">Ajouter une flashcard (Question)</label>
-            <input id="manualQ" placeholder="Définir l'amortissement" />
-          </div>
-          <div>
-            <label for="manualA">Réponse</label>
-            <input id="manualA" placeholder="Constatation comptable de la dépréciation" />
-          </div>
-          <div>
-            <button class="btn" type="button" onclick="addManualFlashcard()">+ Ajouter carte</button>
+        </div>
+        <div id="sessionBox" class="flashcard">
+          <div class="flash-q" id="sessQ">Clique sur « Lancer / Mélanger » pour démarrer une session.</div>
+          <div class="flash-a" id="sessA"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" type="button" onclick="revealSession()">Voir réponse</button>
+            <button class="btn btn-sm" type="button" onclick="rateSession(true)">Je maîtrise</button>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="rateSession(false)">À revoir</button>
           </div>
         </div>
       </div>
@@ -558,17 +550,58 @@
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-          <h2 style="margin:0;">Flashcards interactives</h2>
+          <h2 style="margin:0;">Toutes les flashcards</h2>
           <span class="badge badge-ok" id="flashCounter">0 / 0 maîtrisées</span>
         </div>
         <div class="grid-3" id="flashcardsGrid"></div>
       </div>
     </section>
 
+    <!-- FOCUS & DEADLINES -->
+    <section id="panel-focus" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Timer Pomodoro</h2>
+          <div class="form-inline" style="margin-top:0;">
+            <div>
+              <label for="pomoPreset">Rythme</label>
+              <select id="pomoPreset" onchange="setPomoPreset()">
+                <option value="25">Classique (25 min / 5 min)</option>
+                <option value="50">Session longue (50 min / 10 min)</option>
+              </select>
+            </div>
+            <div><label for="pomoSubject">Matière en cours</label><input id="pomoSubject" placeholder="Ex. Comptabilité" /></div>
+          </div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn" type="button" id="pomoStartBtn" onclick="toggleTimer()">Démarrer</button>
+            <button class="btn btn-ghost" type="button" onclick="resetTimer()">Réinitialiser</button>
+          </div>
+          <p class="muted" style="text-align:center; margin-top:12px;">Sessions terminées aujourd’hui : <strong id="pomoCount">0</strong></p>
+        </div>
+
+        <div class="card">
+          <h2>Calendrier des échéances</h2>
+          <div class="form-inline" style="margin-top:0; margin-bottom:14px;">
+            <div><label for="dTitle">Échéance</label><input id="dTitle" placeholder="Partiel de droit" /></div>
+            <div><label for="dDate">Date</label><input id="dDate" type="date" /></div>
+            <div>
+              <label for="dType">Type</label>
+              <select id="dType">
+                <option>Partiel</option><option>TD</option><option>Rendu</option><option>Oral</option>
+              </select>
+            </div>
+            <div><button class="btn btn-sm" type="button" onclick="addDeadline()">+ Ajouter</button></div>
+          </div>
+          <div class="stack" id="deadlinesList"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- BUDGET -->
     <section id="panel-budget" class="tab-panel">
-      <div class="card">
-        <h2>Mon budget étudiant</h2>
+      <div class="card" style="margin-bottom:16px;">
+        <h2>Mon budget mensuel</h2>
         <div class="form-inline" style="margin-bottom:16px;">
           <div><label for="bIncome">Revenus (€)</label><input id="bIncome" type="number" value="850" oninput="updateBudget()" /></div>
           <div><label for="bCharges">Charges fixes (€)</label><input id="bCharges" type="number" value="420" oninput="updateBudget()" /></div>
@@ -576,52 +609,39 @@
         </div>
         <div class="kpi-grid">
           <div class="kpi-box"><span>Revenus</span><strong id="kIncome">850 €</strong></div>
-          <div class="kpi-box"><span>Charges</span><strong id="kCharges">420 €</strong></div>
-          <div class="kpi-box"><span>Épargne</span><strong id="kSaving">100 €</strong></div>
-          <div class="kpi-box"><span>Reste à vivre</span><strong id="kRemain" style="color:var(--ok);">+330 €</strong></div>
+          <div class="kpi-box"><span>Charges + Épargne</span><strong id="kFixed">520 €</strong></div>
+          <div class="kpi-box"><span>Dépenses variables</span><strong id="kVars">0 €</strong></div>
+          <div class="kpi-box"><span>Reste à vivre réel</span><strong id="kRemain" style="color:var(--ok);">+330 €</strong></div>
         </div>
+      </div>
+
+      <div class="card">
+        <h2>Dépenses ponctuelles (courses, sorties, transport)</h2>
+        <div class="form-inline" style="margin-bottom:14px;">
+          <div><label for="eLabel">Libellé</label><input id="eLabel" placeholder="Courses semaine" /></div>
+          <div><label for="eAmount">Montant (€)</label><input id="eAmount" type="number" min="0" step="0.5" placeholder="35" /></div>
+          <div><button class="btn btn-sm" type="button" onclick="addExpense()">+ Ajouter dépense</button></div>
+        </div>
+        <div class="stack" id="expensesList"></div>
       </div>
     </section>
   </main>
 
   <script>
-    const STORAGE_KEY = 'studyflow_v3_state';
-
+    const STORAGE_KEY = 'studyflow_v4_state';
     const DEFAULT_STATE = {
+      theme: 'light',
       level: 'sup',
+      semester: 'S1',
       supModules: [
-        {
-          id: 'm1',
-          name: 'Module 1 — Comptabilité & Finance',
-          coef: 3,
-          courses: [
-            { name: 'Comptabilité générale', coef: 3, note: 14 },
-            { name: 'Analyse financière', coef: 2, note: 13 }
-          ]
-        },
-        {
-          id: 'm2',
-          name: 'Module 2 — Droit & Économie',
-          coef: 2,
-          courses: [
-            { name: 'Droit des obligations', coef: 2, note: 15 },
-            { name: 'Économie générale', coef: 2, note: 12.5 }
-          ]
-        },
-        {
-          id: 'm3',
-          name: 'Module 3 — Gestion & Projet',
-          coef: 2,
-          courses: [
-            { name: 'Gestion de projet', coef: 2, note: 16 }
-          ]
-        }
+        { id: 'm1', sem: 'S1', name: 'Module 1 — Comptabilité & Finance', coef: 3, courses: [{ name: 'Comptabilité générale', coef: 3, note: 14 }, { name: 'Analyse financière', coef: 2, note: 13 }] },
+        { id: 'm2', sem: 'S1', name: 'Module 2 — Droit & Économie', coef: 2, courses: [{ name: 'Droit des obligations', coef: 2, note: 15 }, { name: 'Économie générale', coef: 2, note: 9.5 }] },
+        { id: 'm3', sem: 'S2', name: 'Module 3 — Gestion & Projet', coef: 2, courses: [{ name: 'Gestion de projet', coef: 2, note: 16 }] }
       ],
       lyceeCourses: [
-        { name: 'Mathématiques', coef: 5, note: 14.5 },
-        { name: 'Histoire-Géographie', coef: 4, note: 15 },
-        { name: 'Français / Philo', coef: 4, note: 13 },
-        { name: 'Langue vivante A', coef: 3, note: 16 }
+        { sem: 'S1', name: 'Mathématiques', coef: 5, note: 14.5 },
+        { sem: 'S1', name: 'Histoire-Géographie', coef: 4, note: 15 },
+        { sem: 'S2', name: 'Français / Philo', coef: 4, note: 13 }
       ],
       mapTopic: 'Révisions du semestre',
       branches: [
@@ -630,126 +650,135 @@
       ],
       flashcards: [
         { q: 'Qu’est-ce qu’un module en études sup ?', a: 'Un regroupement de plusieurs matières évaluées ensemble avec un coefficient.', mastered: true },
-        { q: 'Comment réviser efficacement un fichier importé ?', a: 'Transformer les titres en branches de carte mentale puis tester le rappel actif avec les flashcards.', mastered: false }
+        { q: 'Quelle moyenne valide un module ?', a: 'En général 10/20 (entre 8 et 10 il est souvent compensable selon la filière).', mastered: false }
       ],
-      budget: { income: 850, charges: 420, saving: 100 }
+      deadlines: [
+        { title: 'Partiel de comptabilité', date: '2026-12-28', type: 'Partiel', done: false },
+        { title: 'Rendu dossier de projet', date: '2027-01-06', type: 'Rendu', done: false }
+      ],
+      pomodoroCount: 0,
+      budget: {
+        income: 850,
+        charges: 420,
+        saving: 100,
+        expenses: [{ label: 'Courses alimentaires', amount: 45 }, { label: 'Transport', amount: 18 }]
+      }
     };
 
     function loadState() {
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-        return raw ? { ...DEFAULT_STATE, ...raw } : structuredClone(DEFAULT_STATE);
+        return raw ? { ...structuredClone(DEFAULT_STATE), ...raw } : structuredClone(DEFAULT_STATE);
       } catch {
         return structuredClone(DEFAULT_STATE);
       }
     }
 
     let state = loadState();
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    let timerInterval = null;
+    let timeLeft = 25 * 60;
+    let sessionQueue = [];
+    let sessionIdx = 0;
+    let streak = 0;
+
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function escapeHtml(str) { return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s])); }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme || 'light');
+      const isDark = state.theme === 'dark';
+      document.getElementById('themeBtn').textContent = isDark ? 'Mode clair' : 'Mode sombre';
+      document.getElementById('topThemeBtn').textContent = isDark ? 'Clair' : 'Sombre';
     }
+    function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); }
 
     function toggleMenu(open) {
       document.getElementById('drawer').classList.toggle('open', open);
       document.getElementById('drawerBackdrop').classList.toggle('open', open);
     }
-
-    function goTo(tab) {
-      switchTab(tab);
-      toggleMenu(false);
-    }
-
+    function goTo(tab) { switchTab(tab); toggleMenu(false); }
     function switchTab(tab) {
-      ['dashboard', 'cursus', 'cards', 'budget'].forEach(id => {
+      ['dashboard', 'cursus', 'cards', 'focus', 'budget'].forEach(id => {
         document.getElementById('panel-' + id).classList.toggle('active', id === tab);
         document.getElementById('nav-' + id).classList.toggle('active', id === tab);
       });
       renderAll();
     }
 
-    function setLevel(level) {
-      state.level = level;
-      saveState();
-      renderAll();
+    function setLevel(level) { state.level = level; saveState(); renderAll(); }
+    function setSemester(sem) { state.semester = sem; saveState(); renderAll(); }
+
+    function statusBadge(avg) {
+      if (avg === null) return '<span class="badge badge-warn">En attente</span>';
+      if (avg >= 10) return `<span class="badge badge-ok">Validé • ${avg.toFixed(2)}/20</span>`;
+      if (avg >= 8) return `<span class="badge badge-warn">Compensable • ${avg.toFixed(2)}/20</span>`;
+      return `<span class="badge badge-danger">Rattrapage • ${avg.toFixed(2)}/20</span>`;
+    }
+
+    function calcWeighted(list) {
+      const sumW = list.reduce((a, c) => a + (parseFloat(c.coef) || 0), 0);
+      const sumN = list.reduce((a, c) => a + (parseFloat(c.coef) || 0) * (parseFloat(c.note) || 0), 0);
+      return sumW ? (sumN / sumW) : null;
+    }
+
+    function calcTarget() {
+      const cur = parseFloat(document.getElementById('simCurrent').value) || 0;
+      const done = parseFloat(document.getElementById('simDoneCoef').value) || 0;
+      const next = parseFloat(document.getElementById('simNextCoef').value) || 1;
+      const goal = parseFloat(document.getElementById('simGoal').value) || 10;
+      const needed = (goal * (done + next) - cur * done) / next;
+      const el = document.getElementById('simResult');
+      if (needed > 20) el.textContent = `${needed.toFixed(2)} / 20 (impossible sur cet exam)`;
+      else if (needed < 0) el.textContent = `0 / 20 (objectif déjà atteint)`;
+      else el.textContent = `${needed.toFixed(2)} / 20`;
     }
 
     function addModule() {
       const name = document.getElementById('newModuleName').value.trim();
       const coef = parseFloat(document.getElementById('newModuleCoef').value) || 1;
       if (!name) return;
-      state.supModules.push({ id: 'm_' + Date.now(), name, coef, courses: [] });
+      state.supModules.push({ id: 'm_' + Date.now(), sem: state.semester === 'Année' ? 'S1' : state.semester, name, coef, courses: [] });
       document.getElementById('newModuleName').value = '';
-      saveState();
-      renderAll();
+      saveState(); renderAll();
     }
-
-    function removeModule(idx) {
-      state.supModules.splice(idx, 1);
-      saveState();
-      renderAll();
+    function removeModule(id) { state.supModules = state.supModules.filter(m => m.id !== id); saveState(); renderAll(); }
+    function addCourseToModule(id) {
+      const m = state.supModules.find(x => x.id === id);
+      const n = document.getElementById('cn_' + id).value.trim();
+      const c = parseFloat(document.getElementById('cc_' + id).value) || 1;
+      const note = parseFloat(document.getElementById('cg_' + id).value);
+      if (!m || !n || isNaN(note)) return;
+      m.courses.push({ name: n, coef: c, note });
+      saveState(); renderAll();
     }
-
-    function addCourseToModule(modIdx) {
-      const nameEl = document.getElementById('cName_' + modIdx);
-      const coefEl = document.getElementById('cCoef_' + modIdx);
-      const noteEl = document.getElementById('cNote_' + modIdx);
-      const name = nameEl.value.trim();
-      const coef = parseFloat(coefEl.value) || 1;
-      const note = parseFloat(noteEl.value);
-      if (!name || isNaN(note)) return;
-      state.supModules[modIdx].courses.push({ name, coef, note });
-      nameEl.value = '';
-      saveState();
-      renderAll();
-    }
-
-    function updateSupNote(modIdx, cIdx, val) {
+    function updateSupNote(id, idx, val) {
+      const m = state.supModules.find(x => x.id === id);
       const num = parseFloat(val);
-      if (isNaN(num)) return;
-      state.supModules[modIdx].courses[cIdx].note = Math.min(20, Math.max(0, num));
-      saveState();
-      renderAll();
+      if (!m || isNaN(num)) return;
+      m.courses[idx].note = Math.min(20, Math.max(0, num));
+      saveState(); renderAll();
     }
-
-    function removeCourseFromModule(modIdx, cIdx) {
-      state.supModules[modIdx].courses.splice(cIdx, 1);
-      saveState();
-      renderAll();
+    function removeCourseFromModule(id, idx) {
+      const m = state.supModules.find(x => x.id === id);
+      if (m) m.courses.splice(idx, 1);
+      saveState(); renderAll();
     }
 
     function addLyceeCourse() {
-      const nameEl = document.getElementById('lName');
-      const coefEl = document.getElementById('lCoef');
-      const noteEl = document.getElementById('lNote');
-      const name = nameEl.value.trim();
-      const coef = parseFloat(coefEl.value) || 1;
-      const note = parseFloat(noteEl.value);
+      const name = document.getElementById('lName').value.trim();
+      const coef = parseFloat(document.getElementById('lCoef').value) || 1;
+      const note = parseFloat(document.getElementById('lNote').value);
       if (!name || isNaN(note)) return;
-      state.lyceeCourses.push({ name, coef, note });
-      nameEl.value = '';
-      saveState();
-      renderAll();
+      state.lyceeCourses.push({ sem: state.semester === 'Année' ? 'S1' : state.semester, name, coef, note });
+      saveState(); renderAll();
     }
-
     function updateLyceeNote(idx, val) {
       const num = parseFloat(val);
       if (isNaN(num)) return;
       state.lyceeCourses[idx].note = Math.min(20, Math.max(0, num));
-      saveState();
-      renderAll();
+      saveState(); renderAll();
     }
-
-    function removeLyceeCourse(idx) {
-      state.lyceeCourses.splice(idx, 1);
-      saveState();
-      renderAll();
-    }
-
-    function calcWeighted(list) {
-      const sumW = list.reduce((acc, c) => acc + (parseFloat(c.coef) || 0), 0);
-      const sumN = list.reduce((acc, c) => acc + (parseFloat(c.coef) || 0) * (parseFloat(c.note) || 0), 0);
-      return sumW ? (sumN / sumW) : null;
-    }
+    function removeLyceeCourse(idx) { state.lyceeCourses.splice(idx, 1); saveState(); renderAll(); }
 
     function renderCursus() {
       const isSup = state.level === 'sup';
@@ -757,98 +786,90 @@
       document.getElementById('btnLycee').classList.toggle('active', !isSup);
       document.getElementById('drawerSup').classList.toggle('active', isSup);
       document.getElementById('drawerLycee').classList.toggle('active', !isSup);
-      document.getElementById('headerModeBadge').textContent = isSup ? 'Mode Étudiant (Sup)' : 'Mode Lycéen';
+      document.getElementById('semS1').classList.toggle('active', state.semester === 'S1');
+      document.getElementById('semS2').classList.toggle('active', state.semester === 'S2');
+      document.getElementById('semYear').classList.toggle('active', state.semester === 'Année');
+      document.getElementById('headerModeBadge').textContent = isSup ? 'Étudiant (Sup)' : 'Lycéen';
       document.getElementById('supAddModuleBox').style.display = isSup ? 'grid' : 'none';
-      document.getElementById('cursusTitle').textContent = isSup ? 'Modules & Notes (Études sup)' : 'Matières & Notes (Lycée)';
+      document.getElementById('cursusTitle').textContent = isSup ? `Modules & Notes (${state.semester})` : `Matières & Notes (${state.semester})`;
 
       const container = document.getElementById('cursusContainer');
       if (isSup) {
+        const filtered = state.semester === 'Année' ? state.supModules : state.supModules.filter(m => m.sem === state.semester);
         let totalW = 0, totalS = 0;
-        container.innerHTML = state.supModules.map((mod, mIdx) => {
+        container.innerHTML = filtered.map(mod => {
           const avg = calcWeighted(mod.courses);
           if (avg !== null) { totalW += mod.coef; totalS += mod.coef * avg; }
           return `
             <div class="module-card">
               <div class="module-head">
-                <div>
-                  <strong>${escapeHtml(mod.name)}</strong>
-                  <span class="muted"> • Coeff. module : ${mod.coef}</span>
-                </div>
+                <div><strong>${escapeHtml(mod.name)}</strong> <span class="muted">(${mod.sem} • Coeff. ${mod.coef})</span></div>
                 <div style="display:flex; gap:8px; align-items:center;">
-                  <span class="badge badge-ok">Moyenne : ${avg !== null ? avg.toFixed(2) + '/20' : '—'}</span>
-                  <button class="btn btn-ghost btn-sm" onclick="removeModule(${mIdx})">Supprimer</button>
+                  ${statusBadge(avg)}
+                  <button class="btn btn-ghost btn-sm" onclick="removeModule('${mod.id}')">Suppr.</button>
                 </div>
               </div>
               <table>
                 <thead><tr><th>Matière</th><th>Coeff.</th><th>Note / 20</th><th></th></tr></thead>
                 <tbody>
-                  ${mod.courses.map((c, cIdx) => `
+                  ${mod.courses.map((c, idx) => `
                     <tr>
-                      <td>${escapeHtml(c.name)}</td>
-                      <td>${c.coef}</td>
-                      <td><input class="note-input" type="number" min="0" max="20" step="0.25" value="${c.note}" onchange="updateSupNote(${mIdx},${cIdx},this.value)" /></td>
-                      <td><button class="btn btn-ghost btn-sm" onclick="removeCourseFromModule(${mIdx},${cIdx})">×</button></td>
+                      <td>${escapeHtml(c.name)}</td><td>${c.coef}</td>
+                      <td><input class="note-input" type="number" min="0" max="20" step="0.25" value="${c.note}" onchange="updateSupNote('${mod.id}',${idx},this.value)" /></td>
+                      <td><button class="btn btn-ghost btn-sm" onclick="removeCourseFromModule('${mod.id}',${idx})">×</button></td>
                     </tr>
-                  `).join('') || '<tr><td colspan="4" class="muted">Aucune matière dans ce module.</td></tr>'}
+                  `).join('') || '<tr><td colspan="4" class="muted">Aucune matière.</td></tr>'}
                 </tbody>
               </table>
               <div class="form-inline">
-                <div><label>Matière</label><input id="cName_${mIdx}" placeholder="Ex. Fiscalité" /></div>
-                <div><label>Coeff.</label><input id="cCoef_${mIdx}" type="number" min="0.5" step="0.5" value="2" /></div>
-                <div><label>Note / 20</label><input id="cNote_${mIdx}" type="number" min="0" max="20" step="0.25" value="14" /></div>
-                <div><button class="btn btn-sm" onclick="addCourseToModule(${mIdx})">+ Matière</button></div>
+                <div><label>Matière</label><input id="cn_${mod.id}" placeholder="Fiscalité" /></div>
+                <div><label>Coeff.</label><input id="cc_${mod.id}" type="number" min="0.5" step="0.5" value="2" /></div>
+                <div><label>Note / 20</label><input id="cg_${mod.id}" type="number" min="0" max="20" step="0.25" value="14" /></div>
+                <div><button class="btn btn-sm" onclick="addCourseToModule('${mod.id}')">+ Matière</button></div>
               </div>
             </div>
           `;
-        }).join('');
-        const gAvg = totalW ? (totalS / totalW).toFixed(2) : '—';
-        document.getElementById('globalAvgBadge').textContent = `Moyenne globale : ${gAvg} / 20`;
+        }).join('') || '<div class="card muted">Aucun module pour ce semestre.</div>';
+        document.getElementById('globalAvgBadge').textContent = `Moyenne : ${totalW ? (totalS / totalW).toFixed(2) : '—'} / 20`;
       } else {
-        const avg = calcWeighted(state.lyceeCourses);
+        const list = state.lyceeCourses.map((c, i) => ({ ...c, idx: i })).filter(c => state.semester === 'Année' || c.sem === state.semester);
+        const avg = calcWeighted(list);
         container.innerHTML = `
           <div class="card">
             <table>
               <thead><tr><th>Matière</th><th>Coeff.</th><th>Note / 20</th><th></th></tr></thead>
               <tbody>
-                ${state.lyceeCourses.map((c, i) => `
+                ${list.map(c => `
                   <tr>
-                    <td>${escapeHtml(c.name)}</td>
-                    <td>${c.coef}</td>
-                    <td><input class="note-input" type="number" min="0" max="20" step="0.25" value="${c.note}" onchange="updateLyceeNote(${i},this.value)" /></td>
-                    <td><button class="btn btn-ghost btn-sm" onclick="removeLyceeCourse(${i})">×</button></td>
+                    <td>${escapeHtml(c.name)} <span class="muted">(${c.sem})</span></td><td>${c.coef}</td>
+                    <td><input class="note-input" type="number" min="0" max="20" step="0.25" value="${c.note}" onchange="updateLyceeNote(${c.idx},this.value)" /></td>
+                    <td><button class="btn btn-ghost btn-sm" onclick="removeLyceeCourse(${c.idx})">×</button></td>
                   </tr>
-                `).join('')}
+                `).join('') || '<tr><td colspan="4" class="muted">Aucune matière.</td></tr>'}
               </tbody>
             </table>
             <div class="form-inline">
-              <div><label>Matière</label><input id="lName" placeholder="Ex. Physique-Chimie" /></div>
-              <div><label>Coeff.</label><input id="lCoef" type="number" min="1" step="1" value="4" /></div>
+              <div><label>Matière</label><input id="lName" placeholder="Physique-Chimie" /></div>
+              <div><label>Coeff.</label><input id="lCoef" type="number" min="1" value="4" /></div>
               <div><label>Note / 20</label><input id="lNote" type="number" min="0" max="20" step="0.25" value="14" /></div>
               <div><button class="btn btn-sm" onclick="addLyceeCourse()">+ Ajouter</button></div>
             </div>
           </div>
         `;
-        document.getElementById('globalAvgBadge').textContent = `Moyenne générale : ${avg !== null ? avg.toFixed(2) : '—'} / 20`;
+        document.getElementById('globalAvgBadge').textContent = `Moyenne : ${avg !== null ? avg.toFixed(2) : '—'} / 20`;
       }
+      calcTarget();
     }
 
     function handleFileUpload(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => parseUploadedText(file.name, String(reader.result || ''));
-      reader.readAsText(file);
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => parseUploadedText(f.name, String(r.result || '')); r.readAsText(f);
     }
-
     function parseUploadedText(filename, text) {
-      const topicInput = document.getElementById('mapTopic');
-      state.mapTopic = topicInput.value.trim() || filename.replace(/\.[^.]+$/, '');
-
+      state.mapTopic = document.getElementById('mapTopic').value.trim() || filename.replace(/\.[^.]+$/, '');
       const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const branches = [];
-      const newCards = [];
+      const branches = [], newCards = [];
       let current = null;
-
       for (const line of lines) {
         if (line.startsWith('#') || (!line.startsWith('-') && line.endsWith(':'))) {
           current = { title: line.replace(/^#+\s*/, '').replace(/:$/, ''), points: [] };
@@ -863,16 +884,12 @@
           if (!current) { current = { title: 'Idées principales', points: [] }; branches.push(current); }
           const clean = line.replace(/^[-*]\s*/, '');
           current.points.push(clean);
-          if (newCards.length < 12) {
-            newCards.push({ q: `Expliquer : ${clean.slice(0, 70)}`, a: clean, mastered: false });
-          }
+          if (newCards.length < 12) newCards.push({ q: `Expliquer : ${clean.slice(0, 70)}`, a: clean, mastered: false });
         }
       }
-
       if (branches.length) state.branches = branches.slice(0, 6);
       if (newCards.length) state.flashcards = [...newCards.slice(0, 12), ...state.flashcards];
-      saveState();
-      renderCards();
+      saveState(); renderCards();
     }
 
     function addManualFlashcard() {
@@ -885,19 +902,54 @@
         document.getElementById('manualQ').value = '';
         document.getElementById('manualA').value = '';
       }
-      saveState();
-      renderCards();
+      saveState(); renderCards();
+    }
+    function toggleFlashAnswer(i) { document.getElementById('fa_' + i).classList.toggle('show'); }
+    function toggleMastered(i) { state.flashcards[i].mastered = !state.flashcards[i].mastered; saveState(); renderCards(); renderDashboard(); }
+
+    function exportDeck() {
+      const blob = new Blob([JSON.stringify({ topic: state.mapTopic, branches: state.branches, flashcards: state.flashcards }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'studyflow-deck.json'; a.click();
+    }
+    function importDeck(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const data = JSON.parse(String(r.result || '{}'));
+          if (data.topic) state.mapTopic = data.topic;
+          if (Array.isArray(data.branches)) state.branches = data.branches;
+          if (Array.isArray(data.flashcards)) state.flashcards = data.flashcards;
+          saveState(); renderCards();
+        } catch {}
+      };
+      r.readAsText(f);
     }
 
-    function toggleFlashAnswer(i) {
-      document.getElementById('fa_' + i).classList.toggle('show');
+    function startSession() {
+      const onlyReview = document.getElementById('filterReviewOnly').checked;
+      sessionQueue = state.flashcards.map((c, idx) => ({ ...c, idx })).filter(c => !onlyReview || !c.mastered);
+      sessionQueue.sort(() => Math.random() - 0.5);
+      sessionIdx = 0;
+      renderSessionCard();
     }
-
-    function toggleMastered(i) {
-      state.flashcards[i].mastered = !state.flashcards[i].mastered;
-      saveState();
-      renderCards();
-      renderDashboard();
+    function renderSessionCard() {
+      const qEl = document.getElementById('sessQ'), aEl = document.getElementById('sessA');
+      aEl.classList.remove('show');
+      if (!sessionQueue.length) { qEl.textContent = 'Aucune carte à réviser dans cette sélection.'; aEl.textContent = ''; return; }
+      const item = sessionQueue[sessionIdx % sessionQueue.length];
+      qEl.textContent = item.q;
+      aEl.textContent = item.a;
+    }
+    function revealSession() { document.getElementById('sessA').classList.add('show'); }
+    function rateSession(mastered) {
+      if (!sessionQueue.length) return;
+      const item = sessionQueue[sessionIdx % sessionQueue.length];
+      state.flashcards[item.idx].mastered = mastered;
+      streak = mastered ? streak + 1 : 0;
+      document.getElementById('streakBadge').textContent = `Série : ${streak}`;
+      sessionIdx++;
+      saveState(); renderCards(); renderDashboard(); renderSessionCard();
     }
 
     function renderCards() {
@@ -905,16 +957,8 @@
       document.getElementById('mapStats').textContent = `${state.branches.length} branche(s)`;
       document.getElementById('mindmapView').innerHTML = `
         <div class="mm-root">${escapeHtml(state.mapTopic)}</div>
-        <div class="mm-branches">
-          ${state.branches.map(b => `
-            <div class="mm-node">
-              <strong>${escapeHtml(b.title)}</strong>
-              <ul>${(b.points || []).slice(0, 5).map(p => `<li>${escapeHtml(p)}</li>`).join('') || '<li>Point à compléter</li>'}</ul>
-            </div>
-          `).join('')}
-        </div>
+        <div class="mm-branches">${state.branches.map(b => `<div class="mm-node"><strong>${escapeHtml(b.title)}</strong><ul>${(b.points || []).slice(0, 5).map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul></div>`).join('')}</div>
       `;
-
       const masteredCount = state.flashcards.filter(c => c.mastered).length;
       document.getElementById('flashCounter').textContent = `${masteredCount} / ${state.flashcards.length} maîtrisées`;
       document.getElementById('flashcardsGrid').innerHTML = state.flashcards.map((c, i) => `
@@ -932,92 +976,141 @@
       `).join('');
     }
 
-    function updateBudget() {
-      state.budget = {
-        income: parseFloat(document.getElementById('bIncome').value) || 0,
-        charges: parseFloat(document.getElementById('bCharges').value) || 0,
-        saving: parseFloat(document.getElementById('bSaving').value) || 0
-      };
-      saveState();
-      renderBudget();
+    function setPomoPreset() { resetTimer(); }
+    function formatTime(sec) { const m = Math.floor(sec / 60), s = sec % 60; return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`; }
+    function toggleTimer() {
+      const btn = document.getElementById('pomoStartBtn');
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.textContent = 'Reprendre'; return; }
+      btn.textContent = 'Pause';
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval); timerInterval = null;
+          state.pomodoroCount = (state.pomodoroCount || 0) + 1;
+          saveState(); renderDashboard(); resetTimer();
+          return;
+        }
+        document.getElementById('timerDisplay').textContent = formatTime(timeLeft);
+      }, 1000);
+    }
+    function resetTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      const mins = parseInt(document.getElementById('pomoPreset').value, 10) || 25;
+      timeLeft = mins * 60;
+      document.getElementById('timerDisplay').textContent = formatTime(timeLeft);
+      document.getElementById('pomoStartBtn').textContent = 'Démarrer';
     }
 
+    function addDeadline() {
+      const title = document.getElementById('dTitle').value.trim();
+      const date = document.getElementById('dDate').value;
+      const type = document.getElementById('dType').value;
+      if (!title || !date) return;
+      state.deadlines.push({ title, date, type, done: false });
+      state.deadlines.sort((a, b) => a.date.localeCompare(b.date));
+      document.getElementById('dTitle').value = '';
+      saveState(); renderDeadlines(); renderDashboard();
+    }
+    function toggleDeadline(i) { state.deadlines[i].done = !state.deadlines[i].done; saveState(); renderDeadlines(); renderDashboard(); }
+    function removeDeadline(i) { state.deadlines.splice(i, 1); saveState(); renderDeadlines(); renderDashboard(); }
+    function renderDeadlines() {
+      document.getElementById('pomoCount').textContent = state.pomodoroCount || 0;
+      document.getElementById('deadlinesList').innerHTML = state.deadlines.map((d, i) => `
+        <div class="row-item">
+          <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer; color:var(--text);">
+            <input type="checkbox" style="width:auto;" ${d.done ? 'checked' : ''} onchange="toggleDeadline(${i})" />
+            <span class="${d.done ? 'done-task' : ''}"><strong>${escapeHtml(d.title)}</strong> • ${d.date}</span>
+          </label>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span class="badge badge-warn">${escapeHtml(d.type)}</span>
+            <button class="btn btn-ghost btn-sm" onclick="removeDeadline(${i})">×</button>
+          </div>
+        </div>
+      `).join('') || '<p class="muted">Aucune échéance ajoutée.</p>';
+    }
+
+    function updateBudget() {
+      state.budget.income = parseFloat(document.getElementById('bIncome').value) || 0;
+      state.budget.charges = parseFloat(document.getElementById('bCharges').value) || 0;
+      state.budget.saving = parseFloat(document.getElementById('bSaving').value) || 0;
+      saveState(); renderBudget();
+    }
+    function addExpense() {
+      const label = document.getElementById('eLabel').value.trim();
+      const amount = parseFloat(document.getElementById('eAmount').value);
+      if (!label || isNaN(amount) || amount <= 0) return;
+      state.budget.expenses = state.budget.expenses || [];
+      state.budget.expenses.push({ label, amount });
+      document.getElementById('eLabel').value = '';
+      document.getElementById('eAmount').value = '';
+      saveState(); renderBudget();
+    }
+    function removeExpense(i) { state.budget.expenses.splice(i, 1); saveState(); renderBudget(); }
     function renderBudget() {
-      const { income, charges, saving } = state.budget;
-      const remain = income - charges - saving;
+      const { income, charges, saving, expenses = [] } = state.budget;
+      const vars = expenses.reduce((a, e) => a + (parseFloat(e.amount) || 0), 0);
+      const remain = income - charges - saving - vars;
       document.getElementById('bIncome').value = income;
       document.getElementById('bCharges').value = charges;
       document.getElementById('bSaving').value = saving;
       document.getElementById('kIncome').textContent = `${income} €`;
-      document.getElementById('kCharges').textContent = `${charges} €`;
-      document.getElementById('kSaving').textContent = `${saving} €`;
+      document.getElementById('kFixed').textContent = `${charges + saving} €`;
+      document.getElementById('kVars').textContent = `${vars.toFixed(0)} €`;
       const kRemain = document.getElementById('kRemain');
-      kRemain.textContent = `${remain >= 0 ? '+' : ''}${remain} €`;
-      kRemain.style.color = remain >= 0 ? 'var(--ok)' : '#b42318';
+      kRemain.textContent = `${remain >= 0 ? '+' : ''}${remain.toFixed(0)} €`;
+      kRemain.style.color = remain >= 0 ? 'var(--ok)' : 'var(--danger)';
+
+      document.getElementById('expensesList').innerHTML = expenses.map((e, i) => `
+        <div class="row-item"><span>${escapeHtml(e.label)}</span><div style="display:flex; gap:8px; align-items:center;"><strong>-${e.amount} €</strong><button class="btn btn-ghost btn-sm" onclick="removeExpense(${i})">×</button></div></div>
+      `).join('') || '<p class="muted">Aucune dépense variable.</p>';
 
       document.getElementById('dashIncome').textContent = `${income} €`;
-      document.getElementById('dashSpent').textContent = `${charges + saving} €`;
-      document.getElementById('dashRemain').textContent = `${remain >= 0 ? '+' : ''}${remain} €`;
+      document.getElementById('dashSpent').textContent = `${(charges + saving + vars).toFixed(0)} €`;
+      document.getElementById('dashRemain').textContent = `${remain >= 0 ? '+' : ''}${remain.toFixed(0)} €`;
     }
 
     function renderDashboard() {
       const planning = document.getElementById('dashPlanning');
       if (state.level === 'sup') {
-        planning.innerHTML = state.supModules.slice(0, 4).map(m => {
-          const avg = calcWeighted(m.courses);
-          return `
-            <div class="row-item">
-              <span><strong>${escapeHtml(m.name)}</strong> • ${m.courses.length} matière(s)</span>
-              <span class="badge badge-ok">${avg !== null ? avg.toFixed(2) + '/20' : '—'}</span>
-            </div>
-          `;
-        }).join('');
+        planning.innerHTML = state.supModules.slice(0, 3).map(m => `<div class="row-item"><span><strong>${escapeHtml(m.name)}</strong></span>${statusBadge(calcWeighted(m.courses))}</div>`).join('');
       } else {
-        planning.innerHTML = state.lyceeCourses.slice(0, 4).map(c => `
-          <div class="row-item">
-            <span><strong>${escapeHtml(c.name)}</strong> • Coeff. ${c.coef}</span>
-            <span class="badge badge-ok">${c.note}/20</span>
-          </div>
-        `).join('');
+        planning.innerHTML = state.lyceeCourses.slice(0, 3).map(c => `<div class="row-item"><span><strong>${escapeHtml(c.name)}</strong></span><span class="badge badge-ok">${c.note}/20</span></div>`).join('');
       }
-
-      const total = state.flashcards.length;
-      const mastered = state.flashcards.filter(c => c.mastered).length;
+      document.getElementById('dashDeadlines').innerHTML = state.deadlines.filter(d => !d.done).slice(0, 3).map(d => `<div class="row-item"><span><strong>${escapeHtml(d.title)}</strong></span><span class="badge badge-warn">${d.date}</span></div>`).join('') || '<p class="muted">Tout est à jour.</p>';
+      const total = state.flashcards.length, mastered = state.flashcards.filter(c => c.mastered).length;
       const pct = total ? Math.round((mastered / total) * 100) : 0;
-      document.getElementById('dashMasteredText').textContent = `${mastered} / ${total} maîtrisées`;
+      document.getElementById('dashMasteredText').textContent = `${mastered} / ${total}`;
       document.getElementById('dashMasteredPct').textContent = `${pct}%`;
       document.getElementById('dashMasteredBar').style.width = `${pct}%`;
+      document.getElementById('dashPomodoro').textContent = `Sessions Pomodoro aujourd’hui : ${state.pomodoroCount || 0}`;
     }
 
-    function renderAll() {
-      renderCursus();
-      renderCards();
-      renderBudget();
-      renderDashboard();
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'studyflow-sauvegarde.json'; a.click();
+    }
+    function importBackup(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          state = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(String(r.result || '{}')) };
+          saveState(); applyTheme(); renderAll(); toggleMenu(false);
+        } catch {}
+      };
+      r.readAsText(f);
     }
 
-    function resetDemo() {
-      localStorage.removeItem(STORAGE_KEY);
-      state = structuredClone(DEFAULT_STATE);
-      renderAll();
-      toggleMenu(false);
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
-    }
+    function renderAll() { applyTheme(); renderCursus(); renderCards(); renderDeadlines(); renderBudget(); renderDashboard(); }
+    function resetDemo() { localStorage.removeItem(STORAGE_KEY); state = structuredClone(DEFAULT_STATE); renderAll(); toggleMenu(false); }
 
     const dz = document.getElementById('dropzone');
     dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
     dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
     dz.addEventListener('drop', e => {
-      e.preventDefault();
-      dz.classList.remove('drag');
-      const file = e.dataTransfer.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => parseUploadedText(file.name, String(reader.result || ''));
-      reader.readAsText(file);
+      e.preventDefault(); dz.classList.remove('drag');
+      const f = e.dataTransfer.files?.[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => parseUploadedText(f.name, String(r.result || '')); r.readAsText(f);
     });
 
     renderAll();
