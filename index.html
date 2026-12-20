@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StudyFlow — Tableau de bord Lycée & Études Sup</title>
-  <!-- Lecteurs universels côté navigateur : PDF, Word (.docx), OCR Images -->
+  <!-- Lecteurs universels côté navigateur : PDF, Word (.docx), archives ZIP/ODT/PPTX, OCR Images -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
@@ -504,7 +505,7 @@
             <input id="deckImportInput" type="file" accept=".json" style="display:none;" onchange="importDeck(event)" />
           </div>
         </div>
-        <p class="muted">Accepte tous les formats : <strong>PDF, Word (.docx), photos de cours (.jpg/.png), texte (.txt), Markdown (.md), CSV, JSON</strong>…</p>
+        <p class="muted">Accepte <strong>PDF, Word (.docx), archives ZIP/ODT/PPTX, photos de cours (.jpg/.png), texte (.txt), Markdown (.md), CSV, JSON</strong>…</p>
 
         <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
           <strong>Clique ici ou glisse n’importe quel document</strong>
@@ -632,7 +633,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY = 'studyflow_v4_state';
+    const STORAGE_KEY = 'studyflow_v5_state';
     const DEFAULT_STATE = {
       theme: 'light',
       level: 'sup',
@@ -865,6 +866,29 @@
       calcTarget();
     }
 
+    function isMostlyGibberish(str) {
+      if (!str) return true;
+      const bad = (str.match(/[\uFFFD\u0000-\u0008\u000E-\u001F]/g) || []).length;
+      return bad / str.length > 0.03;
+    }
+
+    async function extractZipText(buffer, ext) {
+      if (!window.JSZip) return '';
+      const zip = await JSZip.loadAsync(buffer);
+      const targets = Object.keys(zip.files).filter(name => {
+        if (ext === 'odt') return name === 'content.xml';
+        if (ext === 'pptx') return /^ppt\/slides\/slide\d+\.xml$/i.test(name);
+        return /^word\/document\.xml$/i.test(name);
+      });
+      let out = '';
+      for (const name of targets.sort()) {
+        const xml = await zip.files[name].async('string');
+        const clean = xml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        out += clean + '\n';
+      }
+      return out;
+    }
+
     async function handleFileUpload(e) {
       const f = e.target.files?.[0];
       if (!f) return;
@@ -876,29 +900,43 @@
       if (status) status.textContent = `Lecture de « ${f.name} » en cours…`;
       try {
         const ext = (f.name.split('.').pop() || '').toLowerCase();
+        const buf = await f.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        const isZip = bytes[0] === 0x50 && bytes[1] === 0x4B;
         let text = '';
+
         if (ext === 'pdf' && window.pdfjsLib) {
           pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-          const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
           for (let i = 1; i <= pdf.numPages; i++) {
             const page = await pdf.getPage(i);
             const content = await page.getTextContent();
             text += content.items.map(it => it.str).join(' ') + '\n';
           }
         } else if (ext === 'docx' && window.mammoth) {
-          const res = await mammoth.extractRawText({ arrayBuffer: await f.arrayBuffer() });
+          const res = await mammoth.extractRawText({ arrayBuffer: buf });
           text = res.value;
-        } else if (['png', 'jpg', 'jpeg', 'webp'].includes(ext) && window.Tesseract) {
+        } else if (isZip || ['pptx', 'odt'].includes(ext)) {
+          text = await extractZipText(buf, ext);
+        } else if (f.type.startsWith('image/') || ['png', 'jpg', 'jpeg', 'webp'].includes(ext)) {
+          if (!window.Tesseract) throw new Error('OCR indisponible');
           const res = await Tesseract.recognize(f, 'fra');
           text = res.data.text;
         } else {
-          text = await f.text();
+          text = new TextDecoder('utf-8', { fatal: false }).decode(buf);
         }
-        if (!text.trim()) throw new Error('Aucun texte lisible trouvé');
+
+        text = text.replace(/\r\n/g, '\n').trim();
+        if (!text || isMostlyGibberish(text)) {
+          throw new Error('Fichier binaire non lisible');
+        }
+
         parseUploadedText(f.name, text);
         if (status) status.textContent = `Import réussi : « ${f.name} »`;
       } catch (err) {
-        if (status) status.textContent = `Impossible d’extraire automatiquement « ${f.name} ». Essaie en PDF, DOCX, TXT ou image lisible.`;
+        if (status) {
+          status.textContent = `Impossible de lire « ${f.name} » proprement (format compressé ou verrouillé). Exporte-le en PDF, TXT ou capture d’écran.`;
+        }
       }
     }
 
