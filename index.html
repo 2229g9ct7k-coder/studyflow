@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudyFlow — QG Notion & Fiches Visuelles (Bêta gratuite)</title>
+  <title>StudyFlow — Espace Pack Étudiant (Bêta gratuite)</title>
   <style>
     :root {
       --bg: #f6f6fb;
@@ -25,42 +26,42 @@
       color: var(--text);
       line-height: 1.55;
     }
-    .container { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 14px; flex-wrap: wrap; padding: 8px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 12px; flex-wrap: wrap; padding: 8px 0; }
     .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; color: var(--text); font-size: 18px; }
     .brand img { height: 36px; width: auto; border-radius: 6px; display: block; }
     .nav-links { display: flex; gap: 16px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
     .nav-links a { text-decoration: none; color: inherit; }
-    .nav-links a:hover { color: var(--accent); }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 10px;
       border: 1px solid var(--accent);
       background: var(--accent);
-      color: #ffffff;
+      color: #fff;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
       text-decoration: none;
     }
     .btn:hover { background: var(--accent-hover); }
     .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
     .btn-secondary:hover { background: #f2f1fb; }
+    .btn-sm { padding: 7px 12px; font-size: 13px; }
     .hero {
-      padding: 46px 0 28px;
+      padding: 42px 0 24px;
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 24px;
+      gap: 22px;
       align-items: start;
     }
     .badge {
@@ -73,7 +74,7 @@
       border-radius: 999px;
       margin-bottom: 12px;
     }
-    h1 { font-size: clamp(30px, 4.4vw, 42px); line-height: 1.12; margin: 0 0 12px; }
+    h1 { font-size: clamp(30px, 4.3vw, 42px); line-height: 1.12; margin: 0 0 12px; }
     h2 { font-size: 24px; margin: 0 0 12px; }
     .lead { color: var(--muted); font-size: 17px; margin: 0 0 20px; }
     .card {
@@ -85,297 +86,337 @@
     .price { font-size: 30px; font-weight: 800; color: var(--ok); }
     .sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     ul { margin: 0; padding-left: 18px; }
-    li { margin-bottom: 8px; }
-    section { padding: 26px 0; }
+    li { margin-bottom: 7px; }
+    section { padding: 22px 0; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .showcase-img {
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      display: block;
-      margin-bottom: 14px;
-    }
-    .tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .showcase-img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; margin-bottom: 14px; }
+    .preview-box { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #fafafe; }
+    .app-shell { display: none; padding: 24px 0 40px; }
+    .app-shell.active { display: block; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .tab {
       padding: 9px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
+      font-weight: 700;
+      font-size: 13px;
       cursor: pointer;
-      font-weight: 600;
-      font-size: 14px;
     }
     .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .preview-box {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      background: #fafafe;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--surface); border-radius: 12px; overflow: hidden; }
-    th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; }
-    th { background: #f2f1fb; font-weight: 700; }
-    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    .pill-ok { background: var(--ok-soft); color: var(--ok); }
-    .pill-mid { background: var(--accent-soft); color: var(--accent); }
-    .cornell { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px; }
-    .cornell-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 14px; }
-    .cornell-summary { grid-column: 1 / -1; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 14px; }
-    .step-num { display: inline-flex; width: 26px; height: 26px; border-radius: 999px; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 13px; margin-bottom: 8px; }
-    details {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 10px;
-    }
-    summary { font-weight: 700; cursor: pointer; }
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 26px 0;
-      margin-top: 30px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
-    .footer-links a { color: inherit; }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 15, 25, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border-radius: 16px;
-      max-width: 540px;
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    input, textarea, select {
       width: 100%;
-      max-height: 86vh;
-      overflow-y: auto;
-      padding: 24px;
+      padding: 10px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .close-btn { background: none; border: none; font-size: 22px; cursor: pointer; }
+    textarea { min-height: 110px; resize: vertical; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; border-radius: 10px; overflow: hidden; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    th { background: #f2f1fb; }
+    .kpi { background: var(--accent-soft); border-radius: 12px; padding: 14px; }
+    .kpi strong { font-size: 22px; display: block; color: var(--accent); }
+    .notice { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--ok-soft); color: var(--ok); font-size: 13px; display: none; }
+    .notice.show { display: block; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+    summary { font-weight: 700; cursor: pointer; }
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 24px 0; margin-top: 30px; font-size: 14px; color: var(--muted); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,15,25,0.55); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); border-radius: 16px; max-width: 520px; width: 100%; padding: 22px; border: 1px solid var(--border); }
     @media (max-width: 840px) {
-      .hero, .grid-2, .grid-3, .cornell { grid-template-columns: 1fr; }
+      .hero, .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .nav-links { display: none; }
+    }
+    @media print {
+      header, footer, .tabs, .no-print { display: none !important; }
+      body { background: #fff; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="#">
+      <a class="brand" href="#" onclick="showLanding(); return false;">
         <img src="./logo.jpg" alt="StudyFlow" onerror="this.style.display='none'" />
         <span>StudyFlow</span>
       </a>
-      <nav class="nav-links">
-        <a href="#visuel">Aperçu</a>
-        <a href="#apercu">Exemples</a>
-        <a href="#contenu">Contenu</a>
-        <a href="#etapes">Accès</a>
-        <a href="#faq">FAQ</a>
+      <nav class="nav-links no-print">
+        <a href="#visuel" onclick="showLanding()">Aperçu</a>
+        <a href="#contenu" onclick="showLanding()">Contenu</a>
+        <a href="#faq" onclick="showLanding()">FAQ</a>
       </nav>
-      <a class="btn" href="https://TON_LIEN_NOTION_OU_DRIVE" target="_blank" rel="noopener">Accéder au pack (Bêta)</a>
+      <div style="display:flex; gap:8px;" class="no-print">
+        <button class="btn btn-secondary btn-sm" type="button" onclick="showLanding()">Accueil</button>
+        <button class="btn btn-sm" type="button" onclick="openApp()">Ouvrir le pack</button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
+  <main id="landingView" class="container">
     <section class="hero">
       <div>
-        <div class="badge">Bêta gratuite • Accès immédiat</div>
+        <div class="badge">Bêta gratuite • Espace 100 % intégré</div>
         <h1>QG Notion « Vie d’étudiant » + Kit de fiches visuelles</h1>
         <p class="lead">
-          Tout est débloqué gratuitement pendant la phase de lancement pour que tu puisses organiser ton semestre dès maintenant.
-          (La version complète passera ensuite à 7 € après ouverture officielle.)
+          Ouvre directement l’espace StudyFlow dans ton navigateur : éditeur Cornell, export texte/PDF,
+          calculateur de moyenne pondérée et budget étudiant sauvegardés automatiquement.
         </p>
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a class="btn" href="https://TON_LIEN_NOTION_OU_DRIVE" target="_blank" rel="noopener">Ouvrir le pack gratuitement</a>
-          <a class="btn btn-secondary" href="#apercu">Tester les exemples</a>
+          <button class="btn" type="button" onclick="openApp()">Ouvrir le pack maintenant</button>
+          <a class="btn btn-secondary" href="#visuel">Voir l’aperçu</a>
         </div>
       </div>
       <div class="card">
-        <div class="price">0 € <span style="font-size:15px; font-weight:600; color:var(--muted);">pendant la bêta</span></div>
-        <div class="sub">Aucun paiement ni carte bancaire demandés aujourd’hui.</div>
+        <div class="price">0 € <span style="font-size:15px; font-weight:600; color:var(--muted);">en bêta</span></div>
+        <div class="sub">Version complète à 7 € prévue après immatriculation (SIRET).</div>
         <ul>
-          <li><strong>QG Notion :</strong> cours, deadlines, habitudes, budget</li>
-          <li><strong>Fiches visuelles :</strong> Cornell, cartes mentales, statuts</li>
-          <li><strong>Formats :</strong> Notion, PDF imprimable, Canva</li>
-          <li><strong>Accès :</strong> duplication en 1 clic + guide 1 page</li>
+          <li><strong>Fiches Cornell :</strong> rédaction + export .txt / PDF</li>
+          <li><strong>Notes &amp; Partiels :</strong> moyenne pondérée en direct</li>
+          <li><strong>Budget étudiant :</strong> reste à vivre calculé auto</li>
+          <li><strong>Sauvegarde locale :</strong> aucun compte requis</li>
         </ul>
       </div>
     </section>
 
     <section id="visuel">
       <div class="card">
-        <h2>Aperçu de l’espace StudyFlow</h2>
-        <p class="sub">Voici à quoi ressemble ton tableau de bord une fois dupliqué dans Notion.</p>
+        <h2>Aperçu de l’espace membre</h2>
         <img
           src="./dashboard-preview.jpg"
-          alt="Aperçu de l'espace membre StudyFlow sur MacBook"
+          alt="Aperçu StudyFlow"
           class="showcase-img"
           onerror="this.style.display='none'; document.getElementById('imgFallback').style.display='block';"
         />
-        <div id="imgFallback" class="preview-box" style="display:none; margin-bottom:14px;">
-          <strong>Aperçu visuel prêt à charger :</strong> importe le fichier <code>dashboard-preview.jpg</code> à la racine de ton dépôt GitHub (au même niveau que <code>index.html</code>) pour afficher la capture d’écran ici.
+        <div id="imgFallback" class="preview-box" style="display:none;">
+          Importe <code>dashboard-preview.jpg</code> à la racine du dépôt GitHub pour afficher la capture ici. L’espace interactif reste accessible via <strong>Ouvrir le pack</strong>.
         </div>
-        <div class="grid-3">
-          <div class="cornell-box">
-            <strong>1. Accès rapide</strong><br />
-            Liens en 1 clic pour dupliquer le QG Notion, télécharger les PDF et ouvrir Canva.
-          </div>
-          <div class="cornell-box">
-            <strong>2. Planning &amp; progression</strong><br />
-            Suivi clair de tes révisions de la semaine et de ton pourcentage de fiches maîtrisées.
-          </div>
-          <div class="cornell-box">
-            <strong>3. Budget étudiant</strong><br />
-            Vue instantanée de tes revenus, charges, épargne et reste à vivre mensuel.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="apercu">
-      <div class="card">
-        <h2>Exemples interactifs</h2>
-        <p class="sub">Clique sur un onglet pour voir la structure concrète incluse dans le pack.</p>
-        <div class="tabs">
-          <button class="tab active" id="tabCours" type="button" onclick="switchTab('cours')">1. Suivi Semestre &amp; Partiels</button>
-          <button class="tab" id="tabCornell" type="button" onclick="switchTab('cornell')">2. Fiche Méthode Cornell</button>
-          <button class="tab" id="tabBudget" type="button" onclick="switchTab('budget')">3. Budget Étudiant</button>
-        </div>
-        <div class="preview-box" id="previewContent"></div>
       </div>
     </section>
 
     <section id="contenu">
-      <h2>Inventaire exact du pack</h2>
+      <h2>Ce qui est prêt dans l’espace</h2>
       <div class="grid-3">
-        <div class="card">
-          <strong>QG Notion (duplicable)</strong>
-          <ul>
-            <li>Tableau des matières &amp; coefficients</li>
-            <li>Compte à rebours des examens</li>
-            <li>Suivi des habitudes (sport, sommeil)</li>
-          </ul>
-        </div>
-        <div class="card">
-          <strong>Kit Fiches Visuelles (PDF + Canva)</strong>
-          <ul>
-            <li>Trames Cornell prêtes à imprimer</li>
-            <li>Cartes mentales par chapitre</li>
-            <li>Badges de statut (À voir / Maîtrisé)</li>
-          </ul>
-        </div>
-        <div class="card">
-          <strong>Ce qui n’est pas inclus</strong>
-          <ul>
-            <li>Cours rédigés à ta place</li>
-            <li>Connexion bancaire automatique</li>
-            <li>Coaching individuel en visio</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="etapes">
-      <h2>Comment y accéder en 3 étapes</h2>
-      <div class="grid-3">
-        <div class="card">
-          <div class="step-num">1</div>
-          <strong>Ouvre le lien</strong>
-          <p class="sub" style="margin:6px 0 0;">Clique sur « Ouvrir le pack gratuitement » pour accéder immédiatement aux fichiers.</p>
-        </div>
-        <div class="card">
-          <div class="step-num">2</div>
-          <strong>Duplique en 30 s</strong>
-          <p class="sub" style="margin:6px 0 0;">Clique sur « Dupliquer » dans Notion pour créer ta propre copie privée.</p>
-        </div>
-        <div class="card">
-          <div class="step-num">3</div>
-          <strong>Partage ton avis</strong>
-          <p class="sub" style="margin:6px 0 0;">La bêta est ouverte : tes retours servent à améliorer les prochains modèles.</p>
-        </div>
+        <div class="card"><strong>QG Notion &amp; Guide</strong><p class="sub" style="margin:6px 0 0;">Checklist de duplication, structure de bases et lien modèle à copier.</p></div>
+        <div class="card"><strong>Atelier Fiches Cornell</strong><p class="sub" style="margin:6px 0 0;">Questions clés, notes, résumé et impression/export immédiat.</p></div>
+        <div class="card"><strong>Suivi Notes &amp; Budget</strong><p class="sub" style="margin:6px 0 0;">Ajout de matières, coefficients et calcul automatique du reste à vivre.</p></div>
       </div>
     </section>
 
     <section id="faq">
-      <h2>Questions fréquentes</h2>
-      <details>
-        <summary>Est-ce vraiment gratuit maintenant ?</summary>
-        <p>Oui. Pendant la phase bêta, aucun paiement ni inscription par carte bancaire n’est demandé. L’accès est direct.</p>
-      </details>
-      <details>
-        <summary>Ai-je besoin d’un compte Notion payant ?</summary>
-        <p>Non, le compte Notion gratuit suffit largement pour dupliquer et utiliser tout le QG étudiant.</p>
-      </details>
-      <details>
-        <summary>Passera-t-il payant plus tard ?</summary>
-        <p>Une version complète à 7 € est prévue après l’immatriculation officielle, mais les templates déjà dupliqués sur ton espace restent à toi.</p>
-      </details>
+      <h2>FAQ</h2>
+      <details><summary>Pourquoi ça ne redirige pas vers Notion ?</summary><p>Pour éviter toute page introuvable sur Safari tant que ton lien externe n’est pas finalisé : tout fonctionne déjà ici.</p></details>
+      <details><summary>Mes notes sont-elles gardées ?</summary><p>Oui, dans le <code>localStorage</code> de ton navigateur sur cet appareil.</p></details>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <div class="footer-links">
-        <a href="#" onclick="openLegal('mentions'); return false;">Mentions légales</a>
-        <a href="#" onclick="openLegal('cgv'); return false;">CGV</a>
-        <a href="#" onclick="openLegal('rgpd'); return false;">Confidentialité</a>
+  <section id="appView" class="container app-shell">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+        <div>
+          <div class="badge" style="margin-bottom:6px;">Espace Pack Débloqué</div>
+          <h2 style="margin:0;">Tableau de bord StudyFlow</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+          <button class="btn btn-secondary btn-sm" type="button" onclick="resetAllData()">Réinitialiser les données</button>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="showLanding()">Retour accueil</button>
+        </div>
       </div>
-      <div>StudyFlow — Version bêta gratuite (aucun paiement actif).</div>
+
+      <div class="tabs no-print">
+        <button class="tab active" id="t-notion" type="button" onclick="switchAppTab('notion')">1. QG Notion</button>
+        <button class="tab" id="t-cornell" type="button" onclick="switchAppTab('cornell')">2. Fiches Cornell</button>
+        <button class="tab" id="t-notes" type="button" onclick="switchAppTab('notes')">3. Notes &amp; Partiels</button>
+        <button class="tab" id="t-budget" type="button" onclick="switchAppTab('budget')">4. Budget Étudiant</button>
+      </div>
+
+      <div id="p-notion" class="preview-box">
+        <h3>Checklist de mise en place Notion</h3>
+        <ul>
+          <li>Crée une page vierge <strong>QG Semestre</strong> dans ton espace Notion gratuit.</li>
+          <li>Ajoute 3 vues : <em>Cours &amp; Coeffs</em>, <em>Deadlines</em> et <em>Budget mensuel</em>.</li>
+          <li>Utilise l’onglet <strong>Fiches Cornell</strong> ci-dessus pour préparer tes révisions puis exporter en PDF.</li>
+        </ul>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;" class="no-print">
+          <button class="btn btn-sm" type="button" onclick="copyChecklist()">Copier le modèle de structure</button>
+          <span id="copyMsg" class="notice">Structure copiée dans le presse-papiers.</span>
+        </div>
+      </div>
+
+      <div id="p-cornell" class="preview-box" style="display:none;">
+        <h3>Éditeur Fiche Cornell</h3>
+        <div class="grid-2">
+          <div><label for="cTitle">Titre / Chapitre</label><input id="cTitle" value="Comptabilité — Amortissements" /></div>
+          <div><label for="cSubject">Matière</label><input id="cSubject" value="Comptabilité générale" /></div>
+        </div>
+        <div class="grid-2" style="margin-top:12px;">
+          <div><label for="cQues">Questions clés</label><textarea id="cQues">• Différence charge / immobilisation ?&#10;• Formule linéaire ?</textarea></div>
+          <div><label for="cNotes">Notes de cours</label><textarea id="cNotes">• Immobilisation : usage > 1 an à l'actif.&#10;• Dotation linéaire = Base / Durée.</textarea></div>
+        </div>
+        <div style="margin-top:12px;"><label for="cSum">Résumé</label><textarea id="cSum" style="min-height:70px;">Vérifier la durée d'utilité et la date de mise en service.</textarea></div>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;" class="no-print">
+          <button class="btn btn-sm" type="button" onclick="saveAndExportCornell()">Télécharger en .txt</button>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="window.print()">Imprimer / PDF</button>
+          <span id="cornellMsg" class="notice">Fiche sauvegardée localement.</span>
+        </div>
+      </div>
+
+      <div id="p-notes" class="preview-box" style="display:none;">
+        <h3>Notes &amp; Moyenne pondérée</h3>
+        <div class="grid-3" style="margin-bottom:12px;">
+          <div><label for="mName">Matière</label><input id="mName" placeholder="Droit" /></div>
+          <div><label for="mCoeff">Coefficient</label><input id="mCoeff" type="number" min="0.5" step="0.5" value="2" /></div>
+          <div><label for="mScore">Note / 20</label><input id="mScore" type="number" min="0" max="20" step="0.5" value="14" /></div>
+        </div>
+        <button class="btn btn-sm no-print" type="button" onclick="addCourse()">Ajouter la matière</button>
+        <div class="kpi" style="margin:14px 0;">
+          <span class="sub" style="margin:0;">Moyenne pondérée estimée</span>
+          <strong id="avgDisplay">0.00 / 20</strong>
+        </div>
+        <table><thead><tr><th>Matière</th><th>Coeff.</th><th>Note</th><th></th></tr></thead><tbody id="coursesBody"></tbody></table>
+      </div>
+
+      <div id="p-budget" class="preview-box" style="display:none;">
+        <h3>Budget étudiant mensuel</h3>
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div><label for="bIncome">Revenus (€)</label><input id="bIncome" type="number" value="850" oninput="calcBudget()" /></div>
+          <div><label for="bFixed">Charges fixes (€)</label><input id="bFixed" type="number" value="520" oninput="calcBudget()" /></div>
+          <div><label for="bSaving">Épargne cible (€)</label><input id="bSaving" type="number" value="100" oninput="calcBudget()" /></div>
+        </div>
+        <div class="kpi">
+          <span class="sub" style="margin:0;">Reste à vivre estimé</span>
+          <strong id="budgetRemain">230 €</strong>
+        </div>
+      </div>
+
+      <div class="preview-box" style="margin-top:16px;">
+        <strong>Offre complète (à venir) :</strong> 7 € — activée uniquement après immatriculation SIRET et connexion d’un prestataire de paiement.
+      </div>
     </div>
+  </section>
+
+  <footer>
+    <div class="container">StudyFlow — Bêta gratuite • Données enregistrées localement dans votre navigateur.</div>
   </footer>
 
-  <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="legalTitle" style="margin:0;">Informations légales</h3>
-        <button class="close-btn" type="button" onclick="closeModals()" aria-label="Fermer">&times;</button>
-      </div>
-      <div id="legalBody" style="font-size:14px; color:var(--muted);"></div>
-    </div>
-  </div>
-
   <script>
-    function switchTab(mode) {
-      document.getElementById('tabCours').classList.toggle('active', mode === 'cours');
-      document.getElementById('tabCornell').classList.toggle('active', mode === 'cornell');
-      document.getElementById('tabBudget').classList.toggle('active', mode === 'budget');
-      const box = document.getElementById('previewContent');
-      if (mode === 'cours') {
-        box.innerHTML = '<table><thead><tr><th>Matière</th><th>Coeff.</th><th>Prochaine échéance</th><th>Statut</th></tr></thead><tbody><tr><td>Comptabilité générale</td><td>3</td><td>Partiel — 14 jours</td><td><span class="pill pill-mid">En cours</span></td></tr><tr><td>Droit des obligations</td><td>2</td><td>TD — 4 jours</td><td><span class="pill pill-ok">Fiches prêtes</span></td></tr><tr><td>Gestion de projet</td><td>2</td><td>Rendu — 9 jours</td><td><span class="pill pill-mid">Relecture</span></td></tr></tbody></table>';
-      } else if (mode === 'cornell') {
-        box.innerHTML = '<div class="cornell"><div class="cornell-box"><strong>Questions clés</strong><br>• Quelle différence entre charge et immobilisation ?<br>• Quand appliquer l’amortissement linéaire ?</div><div class="cornell-box"><strong>Notes du cours</strong><br>• Immobilisation : usage durable (&gt; 1 an) inscrit à l’actif.<br>• Charge : consommation immédiate sur l’exercice.</div><div class="cornell-summary"><strong>Résumé 3 lignes :</strong> Vérifier la durée d’utilité et l’intention de conservation avant de passer l’écriture.</div></div>';
-      } else {
-        box.innerHTML = '<div class="grid-2"><div class="cornell-box"><strong>Entrées &amp; Fixes (exemple)</strong><br>• Bourse / job : 850 €<br>• Loyer &amp; forfait : -470 €<br>• Courses &amp; transport : -160 €</div><div class="cornell-box"><strong>Objectif du mois</strong><br>• Épargne cible : 100 €<br>• Reste à vivre estimé : <strong>+120 €</strong></div></div>';
-      }
+    const KEY = 'studyflow_pack_v1';
+    const defaults = {
+      cornell: {
+        title: 'Comptabilité — Amortissements',
+        subject: 'Comptabilité générale',
+        ques: '• Différence charge / immobilisation ?\n• Formule linéaire ?',
+        notes: '• Immobilisation : usage > 1 an à l\'actif.\n• Dotation linéaire = Base / Durée.',
+        sum: 'Vérifier la durée d\'utilité et la date de mise en service.'
+      },
+      courses: [
+        { name: 'Comptabilité générale', coeff: 3, score: 13.5 },
+        { name: 'Droit des obligations', coeff: 2, score: 14 }
+      ],
+      budget: { income: 850, fixed: 520, saving: 100 }
+    };
+
+    function loadState() {
+      try { return { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; }
+      catch { return structuredClone(defaults); }
     }
-    function openLegal(type) {
-      const titles = { mentions: 'Mentions légales', cgv: 'CGV', rgpd: 'Politique de confidentialité' };
-      const bodies = {
-        mentions: '<p>Éditeur : [Ton Prénom Nom] — SIRET : [En cours d’immatriculation]. Hébergeur : GitHub, Inc.</p>',
-        cgv: '<p>Actuellement en bêta gratuite (aucune vente active). Les conditions de vente s’appliqueront dès l’ouverture commerciale.</p>',
-        rgpd: '<p>Ce site ne collecte aucune donnée personnelle ni bancaire pendant la phase bêta.</p>'
+    let state = loadState();
+    function saveState() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+    function openApp() {
+      document.getElementById('landingView').style.display = 'none';
+      document.getElementById('appView').classList.add('active');
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function showLanding() {
+      document.getElementById('appView').classList.remove('active');
+      document.getElementById('landingView').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function switchAppTab(tab) {
+      ['notion', 'cornell', 'notes', 'budget'].forEach(t => {
+        document.getElementById('t-' + t).classList.toggle('active', t === tab);
+        document.getElementById('p-' + t).style.display = t === tab ? 'block' : 'none';
+      });
+    }
+    function copyChecklist() {
+      const txt = 'StudyFlow QG Notion\n1. Base Cours (Matière, Coeff, Note)\n2. Base Deadlines (Titre, Date, Statut)\n3. Budget (Revenus, Charges, Épargne)';
+      navigator.clipboard?.writeText(txt);
+      const el = document.getElementById('copyMsg');
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2500);
+    }
+    function saveAndExportCornell() {
+      state.cornell = {
+        title: cTitle.value, subject: cSubject.value,
+        ques: cQues.value, notes: cNotes.value, sum: cSum.value
       };
-      document.getElementById('legalTitle').textContent = titles[type];
-      document.getElementById('legalBody').innerHTML = bodies[type];
-      document.getElementById('legalModal').classList.add('open');
+      saveState();
+      const content = `Matière: ${state.cornell.subject}\nTitre: ${state.cornell.title}\n\nQUESTIONS CLÉS\n${state.cornell.ques}\n\nNOTES\n${state.cornell.notes}\n\nRÉSUMÉ\n${state.cornell.sum}`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'fiche-cornell-studyflow.txt';
+      a.click();
+      const el = document.getElementById('cornellMsg');
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2500);
     }
-    function closeModals() {
-      document.getElementById('legalModal').classList.remove('open');
+    function addCourse() {
+      const name = mName.value.trim();
+      const coeff = parseFloat(mCoeff.value);
+      const score = parseFloat(mScore.value);
+      if (!name || isNaN(coeff) || isNaN(score) || coeff <= 0) return;
+      state.courses.push({ name, coeff, score });
+      mName.value = '';
+      saveState();
+      renderCourses();
     }
-    switchTab('cours');
+    function removeCourse(i) {
+      state.courses.splice(i, 1);
+      saveState();
+      renderCourses();
+    }
+    function renderCourses() {
+      const body = document.getElementById('coursesBody');
+      body.innerHTML = state.courses.map((c, i) => `<tr><td>${c.name}</td><td>${c.coeff}</td><td>${c.score}/20</td><td><button class="btn btn-secondary btn-sm" onclick="removeCourse(${i})">Suppr.</button></td></tr>`).join('');
+      const sumW = state.courses.reduce((a, c) => a + c.coeff, 0);
+      const sumS = state.courses.reduce((a, c) => a + c.coeff * c.score, 0);
+      document.getElementById('avgDisplay').textContent = (sumW ? (sumS / sumW).toFixed(2) : '0.00') + ' / 20';
+    }
+    function calcBudget() {
+      state.budget = {
+        income: parseFloat(bIncome.value) || 0,
+        fixed: parseFloat(bFixed.value) || 0,
+        saving: parseFloat(bSaving.value) || 0
+      };
+      saveState();
+      const remain = state.budget.income - state.budget.fixed - state.budget.saving;
+      document.getElementById('budgetRemain').textContent = remain.toFixed(0) + ' €';
+    }
+    function renderAll() {
+      cTitle.value = state.cornell.title;
+      cSubject.value = state.cornell.subject;
+      cQues.value = state.cornell.ques;
+      cNotes.value = state.cornell.notes;
+      cSum.value = state.cornell.sum;
+      bIncome.value = state.budget.income;
+      bFixed.value = state.budget.fixed;
+      bSaving.value = state.budget.saving;
+      renderCourses();
+      calcBudget();
+    }
+    function resetAllData() {
+      localStorage.removeItem(KEY);
+      state = structuredClone(defaults);
+      renderAll();
+    }
   </script>
 </body>
 </html>
