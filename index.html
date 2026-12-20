@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StudyFlow — Tableau de bord Lycée & Études Sup</title>
+  <!-- Lecteurs universels côté navigateur : PDF, Word (.docx), OCR Images -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
       --bg: #f4f5f9;
@@ -493,19 +497,19 @@
     <section id="panel-cards" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-          <h2 style="margin:0;">Importer un fichier → Carte mentale &amp; Flashcards</h2>
+          <h2 style="margin:0;">Importer n’importe quel document → Carte mentale &amp; Flashcards</h2>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-ghost btn-sm" type="button" onclick="exportDeck()">Exporter deck (.json)</button>
             <button class="btn btn-ghost btn-sm" type="button" onclick="document.getElementById('deckImportInput').click()">Importer deck (.json)</button>
             <input id="deckImportInput" type="file" accept=".json" style="display:none;" onchange="importDeck(event)" />
           </div>
         </div>
-        <p class="muted">Glisse un fichier <code>.txt</code>, <code>.md</code>, <code>.csv</code> ou <code>.json</code> pour générer automatiquement la carte mentale et les cartes.</p>
+        <p class="muted">Accepte tous les formats : <strong>PDF, Word (.docx), photos de cours (.jpg/.png), texte (.txt), Markdown (.md), CSV, JSON</strong>…</p>
 
         <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
-          <strong>Clique ici ou glisse ton fichier de cours</strong>
-          <div class="muted" style="margin-top:4px;">Astuce : utilise des titres (#), des deux-points (:) ou des tirets (-).</div>
-          <input id="fileInput" type="file" accept=".txt,.md,.csv,.json" style="display:none;" onchange="handleFileUpload(event)" />
+          <strong>Clique ici ou glisse n’importe quel document</strong>
+          <div class="muted" id="importStatus" style="margin-top:4px;">Astuce : utilise des titres (#), des deux-points (:) ou des tirets (-) pour des branches encore plus propres.</div>
+          <input id="fileInput" type="file" style="display:none;" onchange="handleFileUpload(event)" />
         </div>
 
         <div class="form-inline">
@@ -861,10 +865,43 @@
       calcTarget();
     }
 
-    function handleFileUpload(e) {
-      const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader(); r.onload = () => parseUploadedText(f.name, String(r.result || '')); r.readAsText(f);
+    async function handleFileUpload(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      await processAnyFile(f);
     }
+
+    async function processAnyFile(f) {
+      const status = document.getElementById('importStatus');
+      if (status) status.textContent = `Lecture de « ${f.name} » en cours…`;
+      try {
+        const ext = (f.name.split('.').pop() || '').toLowerCase();
+        let text = '';
+        if (ext === 'pdf' && window.pdfjsLib) {
+          pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const content = await page.getTextContent();
+            text += content.items.map(it => it.str).join(' ') + '\n';
+          }
+        } else if (ext === 'docx' && window.mammoth) {
+          const res = await mammoth.extractRawText({ arrayBuffer: await f.arrayBuffer() });
+          text = res.value;
+        } else if (['png', 'jpg', 'jpeg', 'webp'].includes(ext) && window.Tesseract) {
+          const res = await Tesseract.recognize(f, 'fra');
+          text = res.data.text;
+        } else {
+          text = await f.text();
+        }
+        if (!text.trim()) throw new Error('Aucun texte lisible trouvé');
+        parseUploadedText(f.name, text);
+        if (status) status.textContent = `Import réussi : « ${f.name} »`;
+      } catch (err) {
+        if (status) status.textContent = `Impossible d’extraire automatiquement « ${f.name} ». Essaie en PDF, DOCX, TXT ou image lisible.`;
+      }
+    }
+
     function parseUploadedText(filename, text) {
       state.mapTopic = document.getElementById('mapTopic').value.trim() || filename.replace(/\.[^.]+$/, '');
       const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
@@ -1109,8 +1146,8 @@
     dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
     dz.addEventListener('drop', e => {
       e.preventDefault(); dz.classList.remove('drag');
-      const f = e.dataTransfer.files?.[0]; if (!f) return;
-      const r = new FileReader(); r.onload = () => parseUploadedText(f.name, String(r.result || '')); r.readAsText(f);
+      const f = e.dataTransfer.files?.[0];
+      if (f) processAnyFile(f);
     });
 
     renderAll();
