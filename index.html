@@ -158,84 +158,38 @@
     }
     .dropzone.drag { border-color: var(--accent); background: var(--accent-soft); }
 
-    /* CARTE MENTALE HARMONIEUSE EN ARBRE */
+    /* CARTE MENTALE RADIALE SVG (BULLES & COURBES) */
     .mindmap-stage {
       position: relative;
-      background: radial-gradient(circle at top, rgba(91,70,246,0.08), transparent 65%), var(--surface-alt);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 28px 18px;
+      padding: 16px;
       overflow-x: auto;
     }
-    .mm-tree {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-width: 680px;
+    [data-theme="dark"] .mindmap-stage {
+      background: #141822;
     }
-    .mm-root-pill {
-      background: linear-gradient(135deg, #5b46f6, #0ea5e9);
-      color: #fff;
-      font-weight: 800;
-      font-size: 17px;
-      padding: 14px 26px;
-      border-radius: 999px;
-      box-shadow: 0 10px 26px rgba(91,70,246,0.24);
-      position: relative;
-    }
-    .mm-stem {
-      width: 3px;
-      height: 28px;
-      background: linear-gradient(180deg, #5b46f6, #94a3b8);
-      border-radius: 999px;
-    }
-    .mm-rail {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
+    .mindmap-svg {
       width: 100%;
-      position: relative;
-      padding-top: 18px;
+      min-width: 780px;
+      height: 540px;
+      display: block;
     }
-    .mm-rail::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 10%;
-      right: 10%;
-      height: 3px;
-      background: var(--border);
-      border-radius: 999px;
-    }
-    .mm-branch {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 5px solid var(--b-color, #5b46f6);
-      border-radius: 16px;
-      padding: 14px 15px;
-      box-shadow: 0 6px 18px rgba(15,23,42,0.05);
-    }
-    .mm-branch::before {
-      content: "";
-      position: absolute;
-      top: -18px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 3px;
-      height: 18px;
-      background: var(--b-color, #5b46f6);
-    }
-    .mm-branch-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .mm-branch-title { font-weight: 800; font-size: 14px; }
+    .mm-curve { fill: none; stroke-linecap: round; }
+    .mm-bubble-root { stroke-width: 3; }
+    .mm-bubble-branch { stroke-width: 2.5; }
+    .mm-bubble-leaf { stroke-width: 1.8; }
+    .mm-text-root { font-weight: 800; font-size: 16px; text-anchor: middle; dominant-baseline: middle; fill: #1f2430; }
+    .mm-text-branch { font-weight: 700; font-size: 13px; text-anchor: middle; dominant-baseline: middle; fill: #1f2430; }
+    .mm-text-leaf { font-weight: 600; font-size: 11px; text-anchor: middle; dominant-baseline: middle; fill: #2c3345; }
+    [data-theme="dark"] .mm-text-root,
+    [data-theme="dark"] .mm-text-branch,
+    [data-theme="dark"] .mm-text-leaf { fill: #f3f5fb; }
     .mm-chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
     .mm-chip {
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
+      font-size: 12px; padding: 5px 10px; border-radius: 999px;
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
     }
 
     /* FLASHCARDS 3D */
@@ -272,7 +226,6 @@
   </style>
 </head>
 <body>
-  <!-- MENU LATÉRAL (3 TRAITS) -->
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleMenu(false)"></div>
   <aside class="drawer" id="drawer">
     <div>
@@ -312,7 +265,6 @@
     </div>
   </aside>
 
-  <!-- BARRE DU HAUT -->
   <header class="topbar">
     <div class="wrap">
       <div class="topbar-inner">
@@ -334,12 +286,11 @@
   </header>
 
   <main class="wrap">
-    <!-- ACCUEIL -->
     <section id="panel-dashboard" class="tab-panel active">
       <div class="welcome">
         <div>
           <h1>Bienvenue sur StudyFlow</h1>
-          <p>Importe plusieurs fichiers dans un même pack, révise plusieurs matières côte à côte ou retourne tes flashcards en 1 clic.</p>
+          <p>Carte mentale radiale en bulles, import multi-fichiers, flashcards recto/verso, quiz et vue multi-matières.</p>
         </div>
         <div class="mode-switch">
           <button class="mode-btn active" id="btnSup" type="button" onclick="setLevel('sup')">Étudiant (Sup)</button>
@@ -351,7 +302,7 @@
           <h2>Accès rapide</h2>
           <div class="stack">
             <button class="btn" type="button" onclick="switchTab('subjects')">Réviser plusieurs matières sur une page</button>
-            <button class="btn btn-ghost" type="button" onclick="switchTab('mindmap')">Multi-fichiers → 1 Carte mentale / Flashcards / Quiz</button>
+            <button class="btn btn-ghost" type="button" onclick="switchTab('mindmap')">Multi-fichiers → Carte mentale / Flashcards / Quiz</button>
             <button class="btn btn-ghost" type="button" onclick="switchTab('flashcards')">Flashcards recto/verso</button>
             <button class="btn btn-ghost" type="button" onclick="switchTab('cursus')">Modules &amp; Notes</button>
           </div>
@@ -382,13 +333,12 @@
       </div>
     </section>
 
-    <!-- VUE PAR MATIÈRE (MULTI-MATIÈRES SUR LA MÊME PAGE) -->
     <section id="panel-subjects" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
             <h2 style="margin:0;">Révision par matière (multi-vue)</h2>
-            <p class="muted" style="margin:2px 0 0;">Retrouve plusieurs matières sur la même page avec leur note, carte mentale, flashcards et quiz.</p>
+            <p class="muted" style="margin:2px 0 0;">Retrouve plusieurs matières sur la même page avec notes, carte mentale, flashcards et quiz.</p>
           </div>
           <select id="subjectFilterSelect" style="max-width:240px;" onchange="renderSubjectsView()">
             <option value="ALL">Toutes les matières</option>
@@ -404,7 +354,6 @@
       <div id="subjectsBoards"></div>
     </section>
 
-    <!-- MODULES & NOTES -->
     <section id="panel-cursus" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
@@ -443,16 +392,15 @@
       <div id="cursusContainer"></div>
     </section>
 
-    <!-- CARTES MENTALES (MULTI-FICHIERS) -->
     <section id="panel-mindmap" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
         <h2>Carte mentale — Fusion multi-fichiers</h2>
-        <p class="muted">Sélectionne ou glisse <strong>plusieurs fichiers à la fois</strong> pour créer <strong>1 seule carte mentale</strong>, <strong>1 deck de flashcards</strong> et <strong>1 quiz</strong>.</p>
+        <p class="muted">Sélectionne ou glisse <strong>plusieurs fichiers à la fois</strong> pour créer <strong>1 carte mentale radiale</strong>, <strong>1 deck de flashcards</strong> et <strong>1 quiz</strong>.</p>
         <div class="form-inline" style="margin-top:0; margin-bottom:12px;">
-          <div><label for="mapTopic">Titre global du pack</label><input id="mapTopic" placeholder="Ex. Révisions Partiels S1" oninput="updateMapTopic()" /></div>
+          <div><label for="mapTopic">Titre central</label><input id="mapTopic" placeholder="Ex. Révisions Partiels S1" oninput="updateMapTopic()" /></div>
           <div><label for="packSubjectSelect">Associer à une matière</label><select id="packSubjectSelect"></select></div>
           <div><label for="branchTitle">Nouvelle branche</label><input id="branchTitle" placeholder="Ex. Notions clés" /></div>
-          <div><label for="branchPoint">Idée clé</label><input id="branchPoint" placeholder="Définition courte" /></div>
+          <div><label for="branchPoint">Sous-bulle</label><input id="branchPoint" placeholder="Définition courte" /></div>
           <div><button class="btn" type="button" onclick="addBranch()">+ Branche</button></div>
         </div>
         <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
@@ -465,16 +413,13 @@
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h2 style="margin:0;">Carte mentale harmonieuse</h2>
+          <h2 style="margin:0;">Carte mentale radiale</h2>
           <span class="muted" id="mapStats">0 branche</span>
         </div>
-        <div class="mindmap-stage">
-          <div class="mm-tree" id="mindmapView"></div>
-        </div>
+        <div class="mindmap-stage" id="mindmapView"></div>
       </div>
     </section>
 
-    <!-- FLASHCARDS -->
     <section id="panel-flashcards" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
@@ -496,7 +441,6 @@
       <div class="grid-3" id="flashcardsGrid"></div>
     </section>
 
-    <!-- QUIZ -->
     <section id="panel-quiz" class="tab-panel">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
@@ -514,7 +458,6 @@
       </div>
     </section>
 
-    <!-- FOCUS & DEADLINES -->
     <section id="panel-focus" class="tab-panel">
       <div class="grid-2">
         <div class="card">
@@ -543,7 +486,6 @@
       </div>
     </section>
 
-    <!-- BUDGET -->
     <section id="panel-budget" class="tab-panel">
       <div class="card" style="margin-bottom:16px;">
         <h2>Mon budget mensuel</h2>
@@ -572,8 +514,15 @@
   </main>
 
   <script>
-    const STORAGE_KEY = 'studyflow_v7_state';
-    const BRANCH_COLORS = ['#5b46f6', '#0ea5e9', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6'];
+    const STORAGE_KEY = 'studyflow_v8_state';
+    const RADIAL_PALETTE = [
+      { fill: '#9ec4b0', stroke: '#5e8f75' },
+      { fill: '#a9c0dc', stroke: '#6688b5' },
+      { fill: '#f7e08a', stroke: '#d4b342' },
+      { fill: '#eb9eb5', stroke: '#c46b87' },
+      { fill: '#f5b384', stroke: '#d4824c' },
+      { fill: '#c8b8dc', stroke: '#8f79ad' }
+    ];
     const DEFAULT_STATE = {
       theme: 'light', level: 'sup', semester: 'S1',
       subjects: [
@@ -588,10 +537,11 @@
         { id: 'm3', sem: 'S2', name: 'Module 3 — Gestion & Projet', coef: 2, courses: [{ name: 'Gestion de projet', coef: 2, note: 16 }] }
       ],
       lyceeCourses: [{ sem: 'S1', name: 'Mathématiques', coef: 5, note: 14.5 }, { sem: 'S1', name: 'Histoire-Géographie', coef: 4, note: 15 }],
-      mapTopic: 'Pack de révision global',
+      mapTopic: 'Révisions du semestre',
       branches: [
-        { title: 'Concepts clés', points: ['Définitions essentielles', 'Exceptions'] },
-        { title: 'Méthode', points: ['Plan type', 'Calculs'] }
+        { title: 'Comptabilité', points: ['Bilan', 'Amortissement', 'TVA'] },
+        { title: 'Droit', points: ['Contrats', 'Preuve', 'Nullité'] },
+        { title: 'Méthode', points: ['Plan type', 'Cas pratique', 'Vérification'] }
       ],
       flashcards: [
         { subject: 'Comptabilité', q: 'À quoi sert l’amortissement linéaire ?', a: 'À répartir constamment la valeur d’un bien sur sa durée d’usage.', mastered: false },
@@ -660,14 +610,7 @@
       document.getElementById('newSubName').value = '';
       saveState(); syncSubjectSelects(); renderSubjectsView();
     }
-
-    function updateSubjectNote(idx, val) {
-      const num = parseFloat(val);
-      if (isNaN(num)) return;
-      state.subjects[idx].note = Math.min(20, Math.max(0, num));
-      saveState(); renderSubjectsView(); renderDashboard();
-    }
-
+    function updateSubjectNote(idx, val) { const num = parseFloat(val); if (isNaN(num)) return; state.subjects[idx].note = Math.min(20, Math.max(0, num)); saveState(); renderSubjectsView(); renderDashboard(); }
     function renderSubjectsView() {
       syncSubjectSelects();
       const filter = document.getElementById('subjectFilterSelect').value;
@@ -676,41 +619,7 @@
       boards.innerHTML = list.map(sub => {
         const subCards = state.flashcards.filter(c => c.subject === sub.name);
         const subBranches = state.branches.slice(0, 3);
-        return `
-          <div class="subject-board">
-            <div class="subject-board-head">
-              <div>
-                <h2 style="margin:0;">${escapeHtml(sub.name)}</h2>
-                <span class="muted">Coeff. ${sub.coef} • ${subCards.length} flashcard(s)</span>
-              </div>
-              <div style="display:flex; gap:8px; align-items:center;">
-                <label style="margin:0;">Note / 20</label>
-                <input class="note-input" type="number" min="0" max="20" step="0.25" value="${sub.note}" onchange="updateSubjectNote(${sub.idx},this.value)" />
-              </div>
-            </div>
-            <div class="grid-3">
-              <div class="card" style="background:var(--surface-alt);">
-                <strong>Aperçu carte mentale</strong>
-                <div class="mm-chip-list" style="margin-top:8px;">
-                  ${subBranches.map(b => `<span class="mm-chip">${escapeHtml(b.title)}</span>`).join('')}
-                </div>
-              </div>
-              <div class="card" style="background:var(--surface-alt);">
-                <strong>Flashcards de la matière</strong>
-                <div class="stack" style="margin-top:8px;">
-                  ${subCards.slice(0, 2).map(c => `<div class="row-item" style="padding:8px 10px;"><span style="font-size:12px;">${escapeHtml(c.q)}</span><span class="badge ${c.mastered ? 'badge-ok' : 'badge-warn'}">${c.mastered ? 'OK' : 'À voir'}</span></div>`).join('') || '<span class="muted">Aucune carte dédiée.</span>'}
-                </div>
-              </div>
-              <div class="card" style="background:var(--surface-alt); display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
-                <div><strong>Révision rapide</strong><p class="muted" style="margin:4px 0 0;">Lance un quiz ciblé sur ${escapeHtml(sub.name)}.</p></div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button class="btn btn-sm" onclick="switchTab('flashcards')">Voir cartes</button>
-                  <button class="btn btn-ghost btn-sm" onclick="document.getElementById('quizSubFilter').value=${JSON.stringify(sub.name)}; switchTab('quiz'); buildQuiz();">Quiz matière</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
+        return `<div class="subject-board"><div class="subject-board-head"><div><h2 style="margin:0;">${escapeHtml(sub.name)}</h2><span class="muted">Coeff. ${sub.coef} • ${subCards.length} flashcard(s)</span></div><div style="display:flex; gap:8px; align-items:center;"><label style="margin:0;">Note / 20</label><input class="note-input" type="number" min="0" max="20" step="0.25" value="${sub.note}" onchange="updateSubjectNote(${sub.idx},this.value)" /></div></div><div class="grid-3"><div class="card" style="background:var(--surface-alt);"><strong>Aperçu carte mentale</strong><div class="mm-chip-list" style="margin-top:8px;">${subBranches.map(b => `<span class="mm-chip">${escapeHtml(b.title)}</span>`).join('')}</div></div><div class="card" style="background:var(--surface-alt);"><strong>Flashcards de la matière</strong><div class="stack" style="margin-top:8px;">${subCards.slice(0, 2).map(c => `<div class="row-item" style="padding:8px 10px;"><span style="font-size:12px;">${escapeHtml(c.q)}</span><span class="badge ${c.mastered ? 'badge-ok' : 'badge-warn'}">${c.mastered ? 'OK' : 'À voir'}</span></div>`).join('') || '<span class="muted">Aucune carte dédiée.</span>'}</div></div><div class="card" style="background:var(--surface-alt); display:flex; flex-direction:column; justify-content:space-between; gap:10px;"><div><strong>Révision rapide</strong><p class="muted" style="margin:4px 0 0;">Quiz ciblé sur ${escapeHtml(sub.name)}.</p></div><div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-sm" onclick="switchTab('flashcards')">Voir cartes</button><button class="btn btn-ghost btn-sm" onclick="document.getElementById('quizSubFilter').value=${JSON.stringify(sub.name)}; switchTab('quiz'); buildQuiz();">Quiz matière</button></div></div></div></div>`;
       }).join('');
     }
 
@@ -720,40 +629,19 @@
       if (avg >= 8) return `<span class="badge badge-warn">Compensable • ${avg.toFixed(2)}/20</span>`;
       return `<span class="badge badge-danger">Rattrapage • ${avg.toFixed(2)}/20</span>`;
     }
-    function calcWeighted(list) {
-      const sw = list.reduce((a, c) => a + (parseFloat(c.coef) || 0), 0);
-      const sn = list.reduce((a, c) => a + (parseFloat(c.coef) || 0) * (parseFloat(c.note) || 0), 0);
-      return sw ? sn / sw : null;
-    }
+    function calcWeighted(list) { const sw = list.reduce((a, c) => a + (parseFloat(c.coef) || 0), 0); const sn = list.reduce((a, c) => a + (parseFloat(c.coef) || 0) * (parseFloat(c.note) || 0), 0); return sw ? sn / sw : null; }
     function calcTarget() {
-      const cur = parseFloat(document.getElementById('simCurrent').value) || 0;
-      const done = parseFloat(document.getElementById('simDoneCoef').value) || 0;
-      const next = parseFloat(document.getElementById('simNextCoef').value) || 1;
-      const goal = parseFloat(document.getElementById('simGoal').value) || 10;
+      const cur = parseFloat(document.getElementById('simCurrent').value) || 0, done = parseFloat(document.getElementById('simDoneCoef').value) || 0, next = parseFloat(document.getElementById('simNextCoef').value) || 1, goal = parseFloat(document.getElementById('simGoal').value) || 10;
       const need = (goal * (done + next) - cur * done) / next;
       const el = document.getElementById('simResult');
       el.textContent = need > 20 ? `${need.toFixed(2)} / 20 (impossible)` : need < 0 ? '0 / 20 (objectif atteint)' : `${need.toFixed(2)} / 20`;
     }
-    function addModule() {
-      const name = document.getElementById('newModuleName').value.trim(), coef = parseFloat(document.getElementById('newModuleCoef').value) || 1;
-      if (!name) return;
-      state.supModules.push({ id: 'm_' + Date.now(), sem: state.semester === 'Année' ? 'S1' : state.semester, name, coef, courses: [] });
-      document.getElementById('newModuleName').value = ''; saveState(); renderAll();
-    }
+    function addModule() { const name = document.getElementById('newModuleName').value.trim(), coef = parseFloat(document.getElementById('newModuleCoef').value) || 1; if (!name) return; state.supModules.push({ id: 'm_' + Date.now(), sem: state.semester === 'Année' ? 'S1' : state.semester, name, coef, courses: [] }); document.getElementById('newModuleName').value = ''; saveState(); renderAll(); }
     function removeModule(id) { state.supModules = state.supModules.filter(m => m.id !== id); saveState(); renderAll(); }
-    function addCourseToModule(id) {
-      const m = state.supModules.find(x => x.id === id);
-      const n = document.getElementById('cn_' + id).value.trim(), c = parseFloat(document.getElementById('cc_' + id).value) || 1, note = parseFloat(document.getElementById('cg_' + id).value);
-      if (!m || !n || isNaN(note)) return;
-      m.courses.push({ name: n, coef: c, note }); saveState(); renderAll();
-    }
+    function addCourseToModule(id) { const m = state.supModules.find(x => x.id === id); const n = document.getElementById('cn_' + id).value.trim(), c = parseFloat(document.getElementById('cc_' + id).value) || 1, note = parseFloat(document.getElementById('cg_' + id).value); if (!m || !n || isNaN(note)) return; m.courses.push({ name: n, coef: c, note }); saveState(); renderAll(); }
     function updateSupNote(id, idx, val) { const m = state.supModules.find(x => x.id === id); const num = parseFloat(val); if (!m || isNaN(num)) return; m.courses[idx].note = Math.min(20, Math.max(0, num)); saveState(); renderAll(); }
     function removeCourseFromModule(id, idx) { const m = state.supModules.find(x => x.id === id); if (m) m.courses.splice(idx, 1); saveState(); renderAll(); }
-    function addLyceeCourse() {
-      const name = document.getElementById('lName').value.trim(), coef = parseFloat(document.getElementById('lCoef').value) || 1, note = parseFloat(document.getElementById('lNote').value);
-      if (!name || isNaN(note)) return;
-      state.lyceeCourses.push({ sem: state.semester === 'Année' ? 'S1' : state.semester, name, coef, note }); saveState(); renderAll();
-    }
+    function addLyceeCourse() { const name = document.getElementById('lName').value.trim(), coef = parseFloat(document.getElementById('lCoef').value) || 1, note = parseFloat(document.getElementById('lNote').value); if (!name || isNaN(note)) return; state.lyceeCourses.push({ sem: state.semester === 'Année' ? 'S1' : state.semester, name, coef, note }); saveState(); renderAll(); }
     function updateLyceeNote(idx, val) { const num = parseFloat(val); if (isNaN(num)) return; state.lyceeCourses[idx].note = Math.min(20, Math.max(0, num)); saveState(); renderAll(); }
     function removeLyceeCourse(idx) { state.lyceeCourses.splice(idx, 1); saveState(); renderAll(); }
 
@@ -816,7 +704,6 @@
       const mergedBranches = [...state.branches];
       const mergedCards = [...state.flashcards];
       let okCount = 0;
-
       for (const f of files) {
         if (status) status.textContent = `Lecture de ${f.name} (${okCount + 1}/${files.length})…`;
         try {
@@ -826,7 +713,7 @@
           for (const line of lines) {
             const clean = line.replace(/^#+\s*|^[-*]\s*/, '').trim();
             if (!clean) continue;
-            if (fileBranch.points.length < 5) fileBranch.points.push(clean.slice(0, 75));
+            if (fileBranch.points.length < 3) fileBranch.points.push(clean.slice(0, 45));
             if (line.includes('::') || line.includes(' - ')) {
               const sep = line.includes('::') ? '::' : ' - ';
               const [q, a] = line.split(sep);
@@ -840,14 +727,30 @@
           okCount++;
         } catch {}
       }
-
       state.branches = mergedBranches.slice(-6);
       state.flashcards = mergedCards.slice(0, 36);
       saveState(); renderMindmap(); renderFlashcards(); buildQuiz();
       if (status) status.textContent = `${okCount}/${files.length} fichier(s) fusionné(s) dans le pack (${subject}).`;
     }
 
-    function updateMapTopic() { state.mapTopic = document.getElementById('mapTopic').value || 'Pack de révision global'; saveState(); renderMindmap(); }
+    function wrapSvgLines(text, maxChars, maxLines) {
+      const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = '';
+      for (const w of words) {
+        const next = line ? `${line} ${w}` : w;
+        if (next.length <= maxChars) line = next;
+        else { if (line) lines.push(line); line = w.slice(0, maxChars); if (lines.length >= maxLines) break; }
+      }
+      if (line && lines.length < maxLines) lines.push(line);
+      return lines.length ? lines : ['...'];
+    }
+    function renderSvgText(lines, x, y, lineHeight, cls) {
+      const startY = y - ((lines.length - 1) * lineHeight) / 2;
+      return `<text class="${cls}">${lines.map((l, idx) => `<tspan x="${x}" y="${startY + idx * lineHeight}">${escapeHtml(l)}</tspan>`).join('')}</text>`;
+    }
+
+    function updateMapTopic() { state.mapTopic = document.getElementById('mapTopic').value || 'Révisions du semestre'; saveState(); renderMindmap(); }
     function addBranch() {
       const title = document.getElementById('branchTitle').value.trim(), point = document.getElementById('branchPoint').value.trim();
       if (!title) return;
@@ -857,59 +760,48 @@
     }
     function renderMindmap() {
       document.getElementById('mapTopic').value = state.mapTopic;
-      document.getElementById('mapStats').textContent = `${state.branches.length} branche(s)`;
+      const branches = (state.branches || []).slice(0, 6);
+      document.getElementById('mapStats').textContent = `${branches.length} branche(s)`;
       document.getElementById('importedFilesList').innerHTML = (state.importedFiles || []).map(n => `<span class="file-pill">${escapeHtml(n)}</span>`).join('');
-      document.getElementById('mindmapView').innerHTML = `
-        <div class="mm-root-pill">${escapeHtml(state.mapTopic)}</div>
-        <div class="mm-stem"></div>
-        <div class="mm-rail">
-          ${state.branches.map((b, i) => `
-            <div class="mm-branch" style="--b-color:${BRANCH_COLORS[i % BRANCH_COLORS.length]};">
-              <div class="mm-branch-head">
-                <span class="mm-branch-title">${escapeHtml(b.title)}</span>
-                <span class="badge badge-ok">${(b.points || []).length}</span>
-              </div>
-              <div class="mm-chip-list">
-                ${(b.points || []).slice(0, 5).map(p => `<span class="mm-chip">${escapeHtml(p)}</span>`).join('')}
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
+
+      const W = 960, H = 540, cx = W / 2, cy = H / 2, rxBranch = 275, ryBranch = 168;
+      const parts = [];
+      branches.forEach((b, i) => {
+        const pal = RADIAL_PALETTE[i % RADIAL_PALETTE.length];
+        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / Math.max(branches.length, 1);
+        const bx = cx + Math.cos(angle) * rxBranch, by = cy + Math.sin(angle) * ryBranch;
+        const ctrlX = cx + Math.cos(angle + 0.22) * (rxBranch * 0.55), ctrlY = cy + Math.sin(angle + 0.22) * (ryBranch * 0.55);
+        parts.push(`<path class="mm-curve" d="M ${cx} ${cy} Q ${ctrlX} ${ctrlY} ${bx} ${by}" stroke="${pal.stroke}" stroke-width="3.2" />`);
+
+        const leaves = (b.points || []).slice(0, 3);
+        leaves.forEach((leaf, j) => {
+          const la = angle + (j - (leaves.length - 1) / 2) * 0.34;
+          const lx = bx + Math.cos(la) * 112, ly = by + Math.sin(la) * 74;
+          parts.push(`<path class="mm-curve" d="M ${bx} ${by} Q ${(bx + lx) / 2} ${(by + ly) / 2 - 10} ${lx} ${ly}" stroke="${pal.stroke}" stroke-width="1.8" />`);
+          parts.push(`<ellipse class="mm-bubble-leaf" cx="${lx}" cy="${ly}" rx="58" ry="22" fill="${pal.fill}" fill-opacity="0.45" stroke="${pal.stroke}" />`);
+          parts.push(renderSvgText(wrapSvgLines(leaf, 16, 2), lx, ly, 12, 'mm-text-leaf'));
+        });
+
+        parts.push(`<ellipse class="mm-bubble-branch" cx="${bx}" cy="${by}" rx="82" ry="34" fill="${pal.fill}" fill-opacity="0.82" stroke="${pal.stroke}" />`);
+        parts.push(`<ellipse class="mm-curve" cx="${bx + 2}" cy="${by - 2}" rx="85" ry="36" stroke="${pal.stroke}" stroke-width="1.1" stroke-dasharray="14 6" />`);
+        parts.push(renderSvgText(wrapSvgLines(b.title, 18, 2), bx, by, 15, 'mm-text-branch'));
+      });
+      parts.push(`<ellipse class="mm-bubble-root" cx="${cx}" cy="${cy}" rx="116" ry="44" fill="#d6b485" fill-opacity="0.92" stroke="#9e7b4f" />`);
+      parts.push(`<ellipse class="mm-curve" cx="${cx - 3}" cy="${cy + 3}" rx="120" ry="47" stroke="#9e7b4f" stroke-width="1.4" stroke-dasharray="24 8" />`);
+      parts.push(renderSvgText(wrapSvgLines(state.mapTopic, 22, 2), cx, cy, 18, 'mm-text-root'));
+
+      document.getElementById('mindmapView').innerHTML = `<svg class="mindmap-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Carte mentale radiale">${parts.join('')}</svg>`;
     }
 
-    function addManualFlashcard() {
-      const q = document.getElementById('manualQ').value.trim(), a = document.getElementById('manualA').value.trim(), subject = document.getElementById('manualSub').value;
-      if (!q || !a) return;
-      state.flashcards.unshift({ subject, q, a, mastered: false });
-      document.getElementById('manualQ').value = ''; document.getElementById('manualA').value = '';
-      saveState(); renderFlashcards(); renderDashboard();
-    }
+    function addManualFlashcard() { const q = document.getElementById('manualQ').value.trim(), a = document.getElementById('manualA').value.trim(), subject = document.getElementById('manualSub').value; if (!q || !a) return; state.flashcards.unshift({ subject, q, a, mastered: false }); document.getElementById('manualQ').value = ''; document.getElementById('manualA').value = ''; saveState(); renderFlashcards(); renderDashboard(); }
     function flipCard(el, ev) { if (ev.target.closest('button')) return; el.classList.toggle('flipped'); }
     function toggleMastered(i) { state.flashcards[i].mastered = !state.flashcards[i].mastered; saveState(); renderFlashcards(); renderDashboard(); }
     function exportDeck() { const blob = new Blob([JSON.stringify({ topic: state.mapTopic, branches: state.branches, flashcards: state.flashcards }, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'studyflow-deck.json'; a.click(); }
-    function importDeck(e) {
-      const f = e.target.files?.[0]; if (!f) return; const r = new FileReader();
-      r.onload = () => { try { const d = JSON.parse(String(r.result || '{}')); if (d.topic) state.mapTopic = d.topic; if (Array.isArray(d.branches)) state.branches = d.branches; if (Array.isArray(d.flashcards)) state.flashcards = d.flashcards; saveState(); renderMindmap(); renderFlashcards(); buildQuiz(); } catch {} };
-      r.readAsText(f);
-    }
+    function importDeck(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(String(r.result || '{}')); if (d.topic) state.mapTopic = d.topic; if (Array.isArray(d.branches)) state.branches = d.branches; if (Array.isArray(d.flashcards)) state.flashcards = d.flashcards; saveState(); renderMindmap(); renderFlashcards(); buildQuiz(); } catch {} }; r.readAsText(f); }
     function renderFlashcards() {
       const m = state.flashcards.filter(c => c.mastered).length;
       document.getElementById('flashCounter').textContent = `${m} / ${state.flashcards.length} maîtrisées`;
-      document.getElementById('flashcardsGrid').innerHTML = state.flashcards.map((c, i) => `
-        <div class="flip-card" onclick="flipCard(this, event)">
-          <div class="flip-inner">
-            <div class="flip-face">
-              <div><span class="badge badge-warn">${escapeHtml(c.subject || 'Général')}</span><div class="flip-q" style="margin-top:10px;">${escapeHtml(c.q)}</div></div>
-              <div style="display:flex; justify-content:space-between; align-items:center;"><span class="muted">Cliquer pour retourner</span><button class="btn btn-ghost btn-sm" onclick="toggleMastered(${i})">${c.mastered ? 'À revoir' : 'Maîtrisée'}</button></div>
-            </div>
-            <div class="flip-face flip-back">
-              <div><span class="badge badge-ok">Réponse</span><div class="flip-q" style="margin-top:10px;">${escapeHtml(c.a)}</div></div>
-              <div style="display:flex; justify-content:space-between; align-items:center;"><span class="muted">Cliquer pour revenir</span><button class="btn btn-sm" onclick="toggleMastered(${i})">${c.mastered ? 'À revoir' : 'Maîtrisée'}</button></div>
-            </div>
-          </div>
-        </div>
-      `).join('');
+      document.getElementById('flashcardsGrid').innerHTML = state.flashcards.map((c, i) => `<div class="flip-card" onclick="flipCard(this, event)"><div class="flip-inner"><div class="flip-face"><div><span class="badge badge-warn">${escapeHtml(c.subject || 'Général')}</span><div class="flip-q" style="margin-top:10px;">${escapeHtml(c.q)}</div></div><div style="display:flex; justify-content:space-between; align-items:center;"><span class="muted">Cliquer pour retourner</span><button class="btn btn-ghost btn-sm" onclick="toggleMastered(${i})">${c.mastered ? 'À revoir' : 'Maîtrisée'}</button></div></div><div class="flip-face flip-back"><div><span class="badge badge-ok">Réponse</span><div class="flip-q" style="margin-top:10px;">${escapeHtml(c.a)}</div></div><div style="display:flex; justify-content:space-between; align-items:center;"><span class="muted">Cliquer pour revenir</span><button class="btn btn-sm" onclick="toggleMastered(${i})">${c.mastered ? 'À revoir' : 'Maîtrisée'}</button></div></div></div></div>`).join('');
     }
 
     function buildQuiz() {
@@ -937,41 +829,17 @@
     }
 
     function formatTime(s) { return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
-    function toggleTimer() {
-      const btn = document.getElementById('pomoStartBtn');
-      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.textContent = 'Reprendre'; return; }
-      btn.textContent = 'Pause';
-      timerInterval = setInterval(() => { timeLeft--; if (timeLeft <= 0) { clearInterval(timerInterval); timerInterval = null; state.pomodoroCount = (state.pomodoroCount || 0) + 1; saveState(); renderDashboard(); resetTimer(); return; } document.getElementById('timerDisplay').textContent = formatTime(timeLeft); }, 1000);
-    }
+    function toggleTimer() { const btn = document.getElementById('pomoStartBtn'); if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.textContent = 'Reprendre'; return; } btn.textContent = 'Pause'; timerInterval = setInterval(() => { timeLeft--; if (timeLeft <= 0) { clearInterval(timerInterval); timerInterval = null; state.pomodoroCount = (state.pomodoroCount || 0) + 1; saveState(); renderDashboard(); resetTimer(); return; } document.getElementById('timerDisplay').textContent = formatTime(timeLeft); }, 1000); }
     function resetTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } timeLeft = (parseInt(document.getElementById('pomoPreset').value, 10) || 25) * 60; document.getElementById('timerDisplay').textContent = formatTime(timeLeft); document.getElementById('pomoStartBtn').textContent = 'Démarrer'; }
     function addDeadline() { const title = document.getElementById('dTitle').value.trim(), date = document.getElementById('dDate').value, type = document.getElementById('dType').value; if (!title || !date) return; state.deadlines.push({ title, date, type, done: false }); state.deadlines.sort((a, b) => a.date.localeCompare(b.date)); document.getElementById('dTitle').value = ''; saveState(); renderDeadlines(); renderDashboard(); }
     function toggleDeadline(i) { state.deadlines[i].done = !state.deadlines[i].done; saveState(); renderDeadlines(); renderDashboard(); }
     function removeDeadline(i) { state.deadlines.splice(i, 1); saveState(); renderDeadlines(); renderDashboard(); }
-    function renderDeadlines() {
-      document.getElementById('pomoCount').textContent = state.pomodoroCount || 0;
-      document.getElementById('deadlinesList').innerHTML = state.deadlines.map((d, i) => `<div class="row-item"><label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer; color:var(--text);"><input type="checkbox" style="width:auto;" ${d.done ? 'checked' : ''} onchange="toggleDeadline(${i})" /><span class="${d.done ? 'done-task' : ''}"><strong>${escapeHtml(d.title)}</strong> • ${d.date}</span></label><div style="display:flex; gap:6px; align-items:center;"><span class="badge badge-warn">${escapeHtml(d.type)}</span><button class="btn btn-ghost btn-sm" onclick="removeDeadline(${i})">×</button></div></div>`).join('') || '<p class="muted">Aucune échéance.</p>';
-    }
+    function renderDeadlines() { document.getElementById('pomoCount').textContent = state.pomodoroCount || 0; document.getElementById('deadlinesList').innerHTML = state.deadlines.map((d, i) => `<div class="row-item"><label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer; color:var(--text);"><input type="checkbox" style="width:auto;" ${d.done ? 'checked' : ''} onchange="toggleDeadline(${i})" /><span class="${d.done ? 'done-task' : ''}"><strong>${escapeHtml(d.title)}</strong> • ${d.date}</span></label><div style="display:flex; gap:6px; align-items:center;"><span class="badge badge-warn">${escapeHtml(d.type)}</span><button class="btn btn-ghost btn-sm" onclick="removeDeadline(${i})">×</button></div></div>`).join('') || '<p class="muted">Aucune échéance.</p>'; }
     function updateBudget() { state.budget.income = parseFloat(document.getElementById('bIncome').value) || 0; state.budget.charges = parseFloat(document.getElementById('bCharges').value) || 0; state.budget.saving = parseFloat(document.getElementById('bSaving').value) || 0; saveState(); renderBudget(); }
     function addExpense() { const label = document.getElementById('eLabel').value.trim(), amount = parseFloat(document.getElementById('eAmount').value); if (!label || isNaN(amount) || amount <= 0) return; state.budget.expenses.push({ label, amount }); document.getElementById('eLabel').value = ''; document.getElementById('eAmount').value = ''; saveState(); renderBudget(); }
     function removeExpense(i) { state.budget.expenses.splice(i, 1); saveState(); renderBudget(); }
-    function renderBudget() {
-      const { income, charges, saving, expenses = [] } = state.budget;
-      const vars = expenses.reduce((a, e) => a + (parseFloat(e.amount) || 0), 0);
-      const remain = income - charges - saving - vars;
-      document.getElementById('bIncome').value = income; document.getElementById('bCharges').value = charges; document.getElementById('bSaving').value = saving;
-      document.getElementById('kIncome').textContent = `${income} €`; document.getElementById('kFixed').textContent = `${charges + saving} €`; document.getElementById('kVars').textContent = `${vars.toFixed(0)} €`;
-      const kRemain = document.getElementById('kRemain'); kRemain.textContent = `${remain >= 0 ? '+' : ''}${remain.toFixed(0)} €`; kRemain.style.color = remain >= 0 ? 'var(--ok)' : 'var(--danger)';
-      document.getElementById('expensesList').innerHTML = expenses.map((e, i) => `<div class="row-item"><span>${escapeHtml(e.label)}</span><div style="display:flex; gap:8px; align-items:center;"><strong>-${e.amount} €</strong><button class="btn btn-ghost btn-sm" onclick="removeExpense(${i})">×</button></div></div>`).join('') || '<p class="muted">Aucune dépense.</p>';
-      document.getElementById('dashIncome').textContent = `${income} €`; document.getElementById('dashSpent').textContent = `${(charges + saving + vars).toFixed(0)} €`; document.getElementById('dashRemain').textContent = `${remain >= 0 ? '+' : ''}${remain.toFixed(0)} €`;
-    }
-    function renderDashboard() {
-      const p = document.getElementById('dashPlanning');
-      p.innerHTML = state.level === 'sup' ? state.supModules.slice(0, 3).map(m => `<div class="row-item"><span><strong>${escapeHtml(m.name)}</strong></span>${statusBadge(calcWeighted(m.courses))}</div>`).join('') : state.lyceeCourses.slice(0, 3).map(c => `<div class="row-item"><span><strong>${escapeHtml(c.name)}</strong></span><span class="badge badge-ok">${c.note}/20</span></div>`).join('');
-      document.getElementById('dashDeadlines').innerHTML = state.deadlines.filter(d => !d.done).slice(0, 3).map(d => `<div class="row-item"><span><strong>${escapeHtml(d.title)}</strong></span><span class="badge badge-warn">${d.date}</span></div>`).join('') || '<p class="muted">Tout est à jour.</p>';
-      const total = state.flashcards.length, mastered = state.flashcards.filter(c => c.mastered).length, pct = total ? Math.round((mastered / total) * 100) : 0;
-      document.getElementById('dashMasteredText').textContent = `${mastered} / ${total}`; document.getElementById('dashMasteredPct').textContent = `${pct}%`; document.getElementById('dashMasteredBar').style.width = `${pct}%`;
-      document.getElementById('dashPomodoro').textContent = `Sessions Pomodoro aujourd’hui : ${state.pomodoroCount || 0}`;
-    }
+    function renderBudget() { const { income, charges, saving, expenses = [] } = state.budget; const vars = expenses.reduce((a, e) => a + (parseFloat(e.amount) || 0), 0); const remain = income - charges - saving - vars; document.getElementById('bIncome').value = income; document.getElementById('bCharges').value = charges; document.getElementById('bSaving').value = saving; document.getElementById('kIncome').textContent = `${income} €`; document.getElementById('kFixed').textContent = `${charges + saving} €`; document.getElementById('kVars').textContent = `${vars.toFixed(0)} €`; const kRemain = document.getElementById('kRemain'); kRemain.textContent = `${remain >= 0 ? '+' : ''}${remain.toFixed(0)} €`; kRemain.style.color = remain >= 0 ? 'var(--ok)' : 'var(--danger)'; document.getElementById('expensesList').innerHTML = expenses.map((e, i) => `<div class="row-item"><span>${escapeHtml(e.label)}</span><div style="display:flex; gap:8px; align-items:center;"><strong>-${e.amount} €</strong><button class="btn btn-ghost btn-sm" onclick="removeExpense(${i})">×</button></div></div>`).join('') || '<p class="muted">Aucune dépense.</p>'; document.getElementById('dashIncome').textContent = `${income} €`; document.getElementById('dashSpent').textContent = `${(charges + saving + vars).toFixed(0)} €`; document.getElementById('dashRemain').textContent = `${remain >= 0 ? '+' : ''}${remain.toFixed(0)} €`; }
+    function renderDashboard() { const p = document.getElementById('dashPlanning'); p.innerHTML = state.level === 'sup' ? state.supModules.slice(0, 3).map(m => `<div class="row-item"><span><strong>${escapeHtml(m.name)}</strong></span>${statusBadge(calcWeighted(m.courses))}</div>`).join('') : state.lyceeCourses.slice(0, 3).map(c => `<div class="row-item"><span><strong>${escapeHtml(c.name)}</strong></span><span class="badge badge-ok">${c.note}/20</span></div>`).join(''); document.getElementById('dashDeadlines').innerHTML = state.deadlines.filter(d => !d.done).slice(0, 3).map(d => `<div class="row-item"><span><strong>${escapeHtml(d.title)}</strong></span><span class="badge badge-warn">${d.date}</span></div>`).join('') || '<p class="muted">Tout est à jour.</p>'; const total = state.flashcards.length, mastered = state.flashcards.filter(c => c.mastered).length, pct = total ? Math.round((mastered / total) * 100) : 0; document.getElementById('dashMasteredText').textContent = `${mastered} / ${total}`; document.getElementById('dashMasteredPct').textContent = `${pct}%`; document.getElementById('dashMasteredBar').style.width = `${pct}%`; document.getElementById('dashPomodoro').textContent = `Sessions Pomodoro aujourd’hui : ${state.pomodoroCount || 0}`; }
     function exportBackup() { const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'studyflow-sauvegarde.json'; a.click(); }
     function importBackup(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { state = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(String(r.result || '{}')) }; saveState(); applyTheme(); renderAll(); toggleMenu(false); } catch {} }; r.readAsText(f); }
     function renderAll() { applyTheme(); syncSubjectSelects(); renderSubjectsView(); renderCursus(); renderMindmap(); renderFlashcards(); renderQuiz(); renderDeadlines(); renderBudget(); renderDashboard(); }
