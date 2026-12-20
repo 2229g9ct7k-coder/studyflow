@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudyFlow — QG Notion & Fiches Visuelles (7 jours d'essai gratuit)</title>
+  <title>StudyFlow — QG Notion & Fiches Visuelles (Bêta gratuite)</title>
   <style>
     :root {
       --bg: #f6f6fb;
@@ -14,8 +14,6 @@
       --accent: #5b46f6;
       --accent-hover: #4935d8;
       --accent-soft: #eeeaff;
-      --danger: #b42318;
-      --danger-soft: #fef3f2;
       --ok: #1f6f43;
       --ok-soft: #ecfdf3;
     }
@@ -39,7 +37,8 @@
     .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; color: var(--text); font-size: 18px; }
     .brand img { height: 36px; width: auto; border-radius: 6px; display: block; }
     .nav-links { display: flex; gap: 16px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
-    .nav-links a { text-decoration: none; }
+    .nav-links a { text-decoration: none; color: inherit; }
+    .nav-links a:hover { color: var(--accent); }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -56,6 +55,7 @@
     }
     .btn:hover { background: var(--accent-hover); }
     .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { background: #f2f1fb; }
     .hero {
       padding: 46px 0 28px;
       display: grid;
@@ -65,8 +65,8 @@
     }
     .badge {
       display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--ok-soft);
+      color: var(--ok);
       font-weight: 700;
       font-size: 13px;
       padding: 6px 12px;
@@ -82,7 +82,7 @@
       border-radius: 16px;
       padding: 22px;
     }
-    .price { font-size: 30px; font-weight: 800; }
+    .price { font-size: 30px; font-weight: 800; color: var(--ok); }
     .sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     ul { margin: 0; padding-left: 18px; }
     li { margin-bottom: 8px; }
@@ -96,11 +96,6 @@
       border: 1px solid var(--border);
       display: block;
       margin-bottom: 14px;
-    }
-    .caption {
-      font-size: 14px;
-      color: var(--muted);
-      margin: 0;
     }
     .tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab {
@@ -146,6 +141,7 @@
       color: var(--muted);
     }
     .footer-links { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+    .footer-links a { color: inherit; }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -169,19 +165,6 @@
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .close-btn { background: none; border: none; font-size: 22px; cursor: pointer; }
-    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-    input[type="email"] {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-size: 15px;
-    }
-    .check-row { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; margin: 14px 0; }
-    .alert { margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 14px; display: none; }
-    .alert.ok { background: var(--ok-soft); color: var(--ok); display: block; }
-    .alert.err { background: var(--danger-soft); color: var(--danger); display: block; }
-    .reset-link { background: none; border: none; color: var(--muted); text-decoration: underline; font-size: 12px; cursor: pointer; margin-top: 12px; padding: 0; }
     @media (max-width: 840px) {
       .hero, .grid-2, .grid-3, .cornell { grid-template-columns: 1fr; }
       .nav-links { display: none; }
@@ -196,32 +179,33 @@
         <span>StudyFlow</span>
       </a>
       <nav class="nav-links">
-        <a href="#visuel">Aperçu membre</a>
-        <a href="#apercu">Exemples réels</a>
-        <a href="#contenu">Inventaire</a>
+        <a href="#visuel">Aperçu</a>
+        <a href="#apercu">Exemples</a>
+        <a href="#contenu">Contenu</a>
+        <a href="#etapes">Accès</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <button class="btn" type="button" onclick="openTrial()">Essai gratuit 7 jours</button>
+      <a class="btn" href="https://TON_LIEN_NOTION_OU_DRIVE" target="_blank" rel="noopener">Accéder au pack (Bêta)</a>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
       <div>
-        <div class="badge">7 jours d’essai gratuit • Puis 7 €</div>
+        <div class="badge">Bêta gratuite • Accès immédiat</div>
         <h1>QG Notion « Vie d’étudiant » + Kit de fiches visuelles</h1>
         <p class="lead">
-          Avant même de t’inscrire, découvre en images ce que tu débloques immédiatement :
-          ton tableau de bord complet, tes fiches Cornell et ton suivi budget. 1 seul essai gratuit par personne (anti-abus).
+          Tout est débloqué gratuitement pendant la phase de lancement pour que tu puisses organiser ton semestre dès maintenant.
+          (La version complète passera ensuite à 7 € après ouverture officielle.)
         </p>
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <button class="btn" type="button" onclick="openTrial()">Démarrer l’essai gratuit</button>
-          <a class="btn btn-secondary" href="#visuel">Voir l’espace membre</a>
+          <a class="btn" href="https://TON_LIEN_NOTION_OU_DRIVE" target="_blank" rel="noopener">Ouvrir le pack gratuitement</a>
+          <a class="btn btn-secondary" href="#apercu">Tester les exemples</a>
         </div>
       </div>
       <div class="card">
-        <div class="price">0 € <span style="font-size:15px; font-weight:600; color:var(--muted);">pendant 7 jours</span></div>
-        <div class="sub">Puis 7 € (démo — franchise TVA art. 293 B à vérifier)</div>
+        <div class="price">0 € <span style="font-size:15px; font-weight:600; color:var(--muted);">pendant la bêta</span></div>
+        <div class="sub">Aucun paiement ni carte bancaire demandés aujourd’hui.</div>
         <ul>
           <li><strong>QG Notion :</strong> cours, deadlines, habitudes, budget</li>
           <li><strong>Fiches visuelles :</strong> Cornell, cartes mentales, statuts</li>
@@ -233,8 +217,8 @@
 
     <section id="visuel">
       <div class="card">
-        <h2>Aperçu de ton espace membre après paiement</h2>
-        <p class="sub">Voici exactement à quoi ressemble ton tableau de bord une fois le pack débloqué.</p>
+        <h2>Aperçu de l’espace StudyFlow</h2>
+        <p class="sub">Voici à quoi ressemble ton tableau de bord une fois dupliqué dans Notion.</p>
         <img
           src="./dashboard-preview.jpg"
           alt="Aperçu de l'espace membre StudyFlow sur MacBook"
@@ -242,7 +226,7 @@
           onerror="this.style.display='none'; document.getElementById('imgFallback').style.display='block';"
         />
         <div id="imgFallback" class="preview-box" style="display:none; margin-bottom:14px;">
-          <strong>Aperçu visuel prêt à charger :</strong> importe le fichier <code>dashboard-preview.jpg</code> à la racine de ton dépôt GitHub (au même endroit que <code>index.html</code>) pour afficher la capture d’écran ici.
+          <strong>Aperçu visuel prêt à charger :</strong> importe le fichier <code>dashboard-preview.jpg</code> à la racine de ton dépôt GitHub (au même niveau que <code>index.html</code>) pour afficher la capture d’écran ici.
         </div>
         <div class="grid-3">
           <div class="cornell-box">
@@ -263,8 +247,8 @@
 
     <section id="apercu">
       <div class="card">
-        <h2>Exemples interactifs (aperçu avant paiement)</h2>
-        <p class="sub">Clique sur un onglet pour tester la structure concrète incluse dans le pack.</p>
+        <h2>Exemples interactifs</h2>
+        <p class="sub">Clique sur un onglet pour voir la structure concrète incluse dans le pack.</p>
         <div class="tabs">
           <button class="tab active" id="tabCours" type="button" onclick="switchTab('cours')">1. Suivi Semestre &amp; Partiels</button>
           <button class="tab" id="tabCornell" type="button" onclick="switchTab('cornell')">2. Fiche Méthode Cornell</button>
@@ -304,19 +288,40 @@
       </div>
     </section>
 
+    <section id="etapes">
+      <h2>Comment y accéder en 3 étapes</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <strong>Ouvre le lien</strong>
+          <p class="sub" style="margin:6px 0 0;">Clique sur « Ouvrir le pack gratuitement » pour accéder immédiatement aux fichiers.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <strong>Duplique en 30 s</strong>
+          <p class="sub" style="margin:6px 0 0;">Clique sur « Dupliquer » dans Notion pour créer ta propre copie privée.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <strong>Partage ton avis</strong>
+          <p class="sub" style="margin:6px 0 0;">La bêta est ouverte : tes retours servent à améliorer les prochains modèles.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="faq">
       <h2>Questions fréquentes</h2>
       <details>
-        <summary>Puis-je tester avant de payer ?</summary>
-        <p>Oui : les exemples et l’aperçu visuel ci-dessus sont accessibles librement, et l’offre prévoit 7 jours d’essai gratuit avant le passage à 7 € en production.</p>
+        <summary>Est-ce vraiment gratuit maintenant ?</summary>
+        <p>Oui. Pendant la phase bêta, aucun paiement ni inscription par carte bancaire n’est demandé. L’accès est direct.</p>
       </details>
       <details>
-        <summary>Pourquoi limiter à un seul essai gratuit ?</summary>
-        <p>Pour éviter la création répétée de comptes. En production, le blocage réel s’appuie sur l’empreinte de carte bancaire via un prestataire (ex. Stripe ou Lemon Squeezy).</p>
+        <summary>Ai-je besoin d’un compte Notion payant ?</summary>
+        <p>Non, le compte Notion gratuit suffit largement pour dupliquer et utiliser tout le QG étudiant.</p>
       </details>
       <details>
-        <summary>Quel est le droit de rétractation sur le numérique ?</summary>
-        <p>En cochant la case dédiée au checkout, tu demandes l’exécution immédiate du contenu numérique et renonces au droit de rétractation (art. L221-28 du Code de la consommation).</p>
+        <summary>Passera-t-il payant plus tard ?</summary>
+        <p>Une version complète à 7 € est prévue après l’immatriculation officielle, mais les templates déjà dupliqués sur ton espace restent à toi.</p>
       </details>
     </section>
   </main>
@@ -328,32 +333,9 @@
         <a href="#" onclick="openLegal('cgv'); return false;">CGV</a>
         <a href="#" onclick="openLegal('rgpd'); return false;">Confidentialité</a>
       </div>
-      <div>StudyFlow — Démo e-commerce (aucun paiement réel activé).</div>
+      <div>StudyFlow — Version bêta gratuite (aucun paiement actif).</div>
     </div>
   </footer>
-
-  <div class="modal-backdrop" id="trialModal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 style="margin:0;">Essai gratuit — 7 jours (puis 7 €)</h3>
-        <button class="close-btn" type="button" onclick="closeModals()" aria-label="Fermer">&times;</button>
-      </div>
-      <form onsubmit="startTrial(event)">
-        <label for="trialEmail">Adresse e-mail</label>
-        <input id="trialEmail" type="email" required placeholder="etudiant@exemple.fr" />
-        <label class="check-row">
-          <input type="checkbox" required />
-          <span>
-            Je demande l’accès immédiat au contenu numérique et reconnais renoncer à mon droit de rétractation
-            (art. L221-28 du Code de la consommation).
-          </span>
-        </label>
-        <button class="btn" type="submit" style="width:100%;">Activer mon essai (démo)</button>
-        <div class="alert" id="trialAlert"></div>
-      </form>
-      <button class="reset-link" type="button" onclick="resetDemo()">Réinitialiser la démo anti-abus</button>
-    </div>
-  </div>
 
   <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true">
     <div class="modal">
@@ -366,7 +348,6 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'studyflow_trial_used_v1';
     function switchTab(mode) {
       document.getElementById('tabCours').classList.toggle('active', mode === 'cours');
       document.getElementById('tabCornell').classList.toggle('active', mode === 'cornell');
@@ -380,46 +361,19 @@
         box.innerHTML = '<div class="grid-2"><div class="cornell-box"><strong>Entrées &amp; Fixes (exemple)</strong><br>• Bourse / job : 850 €<br>• Loyer &amp; forfait : -470 €<br>• Courses &amp; transport : -160 €</div><div class="cornell-box"><strong>Objectif du mois</strong><br>• Épargne cible : 100 €<br>• Reste à vivre estimé : <strong>+120 €</strong></div></div>';
       }
     }
-    function openTrial() {
-      document.getElementById('trialAlert').className = 'alert';
-      document.getElementById('trialModal').classList.add('open');
-    }
     function openLegal(type) {
       const titles = { mentions: 'Mentions légales', cgv: 'CGV', rgpd: 'Politique de confidentialité' };
       const bodies = {
-        mentions: '<p>Éditeur : [Ton Prénom Nom], micro-entreprise — SIRET : [À compléter]. Hébergeur : GitHub, Inc.</p>',
-        cgv: '<p>Essai gratuit de 7 jours (1 par personne), puis 7 € en production. Médiation : [À compléter].</p>',
-        rgpd: '<p>Données utilisées uniquement pour l’accès au pack et le suivi de commande.</p>'
+        mentions: '<p>Éditeur : [Ton Prénom Nom] — SIRET : [En cours d’immatriculation]. Hébergeur : GitHub, Inc.</p>',
+        cgv: '<p>Actuellement en bêta gratuite (aucune vente active). Les conditions de vente s’appliqueront dès l’ouverture commerciale.</p>',
+        rgpd: '<p>Ce site ne collecte aucune donnée personnelle ni bancaire pendant la phase bêta.</p>'
       };
       document.getElementById('legalTitle').textContent = titles[type];
       document.getElementById('legalBody').innerHTML = bodies[type];
       document.getElementById('legalModal').classList.add('open');
     }
     function closeModals() {
-      document.getElementById('trialModal').classList.remove('open');
       document.getElementById('legalModal').classList.remove('open');
-    }
-    function startTrial(e) {
-      e.preventDefault();
-      const email = document.getElementById('trialEmail').value.trim().toLowerCase();
-      const alertBox = document.getElementById('trialAlert');
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"emails":[],"deviceUsed":false}');
-      if (saved.deviceUsed || saved.emails.includes(email)) {
-        alertBox.className = 'alert err';
-        alertBox.textContent = 'Essai gratuit déjà utilisé sur cet appareil ou cet e-mail (démo anti-abus).';
-        return;
-      }
-      saved.deviceUsed = true;
-      saved.emails.push(email);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-      alertBox.className = 'alert ok';
-      alertBox.textContent = 'Essai de 7 jours activé (démo) pour ' + email + '. Branche Stripe/Lemon Squeezy pour le vrai blocage carte.';
-    }
-    function resetDemo() {
-      localStorage.removeItem(STORAGE_KEY);
-      const alertBox = document.getElementById('trialAlert');
-      alertBox.className = 'alert ok';
-      alertBox.textContent = 'Démo anti-abus réinitialisée.';
     }
     switchTab('cours');
   </script>
